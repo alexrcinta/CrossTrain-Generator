@@ -1532,6 +1532,81 @@ const STORAGE_KEY = "cwg_custom_v2";
 const loadCustom = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); } catch { return []; } };
 const saveCustom = (d) => { try { localStorage.setItem(STORAGE_KEY,JSON.stringify(d)); } catch {} };
 
+// ─── FAVORITOS (PRIO5 #3) ────────────────────────────────────────────────────
+const FAVS_KEY = "cwg_favs_v1";
+const loadFavs = () => { try { return JSON.parse(localStorage.getItem(FAVS_KEY)||"[]"); } catch { return []; } };
+const saveFavs = (ids) => { try { localStorage.setItem(FAVS_KEY, JSON.stringify(ids)); } catch {} };
+const isFav = (id) => loadFavs().includes(id);
+const toggleFav = (id) => {
+  const favs = loadFavs();
+  const next = favs.includes(id) ? favs.filter(x => x !== id) : [id, ...favs];
+  saveFavs(next);
+  return next.includes(id);
+};
+
+// ─── HISTORIAL (PRIO5 #3) ────────────────────────────────────────────────────
+const HIST_KEY = "cwg_hist_v1";
+const HIST_MAX = 30;
+const loadHist = () => { try { return JSON.parse(localStorage.getItem(HIST_KEY)||"[]"); } catch { return []; } };
+const saveHist = (arr) => { try { localStorage.setItem(HIST_KEY, JSON.stringify(arr)); } catch {} };
+const pushHist = (id) => {
+  if (id == null) return;
+  let h = loadHist().filter(x => x !== id);   // quitar duplicado
+  h.unshift(id);                               // más reciente primero
+  if (h.length > HIST_MAX) h = h.slice(0, HIST_MAX);
+  saveHist(h);
+};
+const clearHist = () => saveHist([]);
+
+// Buscar un WOD por id en toda la base (incluidos los personalizados)
+const findWorkoutById = (id) => {
+  const all = [...WORKOUTS, ...loadCustom()];
+  return all.find(w => w.id === id) || null;
+};
+
+// ─── PARSER DE TIEMPO: lee el título/texto de un WOD y propone config de Timer ─
+// Devuelve null si no detecta un tiempo claro.
+const parseWorkoutTimer = (workout) => {
+  if (!workout) return null;
+  const hay = [workout.label, ...(workout.ejercicios||[])].join(" ");
+  const low = hay.toLowerCase();
+
+  // EMOM X min  → intervalos de 1 min × X rondas
+  let m = low.match(/(\d+)\s*(?:min|')?\s*emom/) || low.match(/emom\s*(\d+)/);
+  if (m && /emom/.test(low)) {
+    const mins = parseInt(m[1]);
+    if (mins > 0 && mins <= 60) return { mode:"interval", rounds:mins, intervals:[60], label:workout.label };
+  }
+
+  // AMRAP X'  o  AMRAP X min  → cuenta atrás de X min
+  m = low.match(/amrap\s*(\d+)\s*(?:'|min|’)?/) || low.match(/(\d+)\s*(?:'|min|’)\s*amrap/);
+  if (m && /amrap/.test(low)) {
+    const mins = parseInt(m[1]);
+    if (mins > 0 && mins <= 120) return { mode:"updown", direction:"desc", seconds:mins*60, label:workout.label };
+  }
+
+  // Intervalos  MM:SS ON / MM:SS OFF  (X rondas)
+  m = low.match(/(\d+)\s*(?:rondas?|rounds?)[^\d]*?(\d+)[:'](\d+)\s*on[^\d]*?(\d+)[:'](\d+)\s*off/);
+  if (m) {
+    const rounds = parseInt(m[1]);
+    const on = parseInt(m[2])*60 + parseInt(m[3]);
+    const off = parseInt(m[4])*60 + parseInt(m[5]);
+    if (rounds>0 && on>0) return { mode:"interval", rounds, intervals:[on, off].filter(x=>x>0), label:workout.label };
+  }
+
+  // "X Min" genérico al inicio del título (ej "16 Min EMOM" ya cae arriba; "20 Min ...") → cuenta atrás
+  m = low.match(/(\d+)\s*min/);
+  if (m) {
+    const mins = parseInt(m[1]);
+    if (mins > 0 && mins <= 120) return { mode:"updown", direction:"desc", seconds:mins*60, label:workout.label };
+  }
+
+  // "For Time" sin tiempo fijo → cuenta hacia arriba (cronómetro libre)
+  if (/for\s*time/.test(low)) return { mode:"updown", direction:"asc", seconds:0, label:workout.label };
+
+  return null;
+};
+
 function pickRandom(arr, n, exclude=[]) {
   const pool = arr.filter(e => !exclude.find(x => x.name===e.name));
   return [...pool].sort(()=>Math.random()-0.5).slice(0,n);
@@ -1678,7 +1753,9 @@ function CatBadge({ cat }) {
   return <span style={{ fontSize:10, fontWeight:600, letterSpacing:"0.05em", padding:"3px 10px", borderRadius:20, background:m.bg, color:m.color }}>{m.icon} {m.label}</span>;
 }
 
-function WorkoutCard({ workout, keyword="" }) {
+function WorkoutCard({ workout, keyword="", onLaunchTimer, timerFrom }) {
+  const [fav, setFav] = useState(isFav(workout.id));
+  const timerCfg = parseWorkoutTimer(workout);
   const kws = keyword.toLowerCase().split(/[\s,]+/).filter(Boolean);
   const highlight = (text) => {
     if (!kws.length || typeof text !== "string") return text;
@@ -1699,8 +1776,9 @@ function WorkoutCard({ workout, keyword="" }) {
   };
   return (
     <div style={{ background:T.bg, border:`1px solid ${T.border}`, borderRadius:16, overflow:"hidden", marginBottom:12 }}>
-      <div style={{ padding:"12px 16px", borderBottom:`1px solid ${T.border}`, background:T.surface }}>
+      <div style={{ padding:"12px 16px", borderBottom:`1px solid ${T.border}`, background:T.surface, display:"flex", alignItems:"center", justifyContent:"space-between" }}>
         <CatBadge cat={workout.cat} />
+        <button onClick={()=>{ const now=toggleFav(workout.id); setFav(now); }} aria-label="Favorito" style={{ background:"none", border:"none", cursor:"pointer", fontSize:20, lineHeight:1, color:fav?T.sandy:T.muted, padding:0, fontFamily:T.font }}>{fav?"★":"☆"}</button>
       </div>
       <div style={{ padding:"14px 16px" }}>
         <div style={{ fontSize:15, fontWeight:600, color:T.text, marginBottom:12, letterSpacing:"-0.2px" }}>{highlight(workout.label)}</div>
@@ -1712,6 +1790,11 @@ function WorkoutCard({ workout, keyword="" }) {
           <div style={{ display:"flex", flexWrap:"wrap", gap:5, marginTop:12, paddingTop:12, borderTop:`1px solid ${T.border}` }}>
             {workout.tags.map(t=><span key={t} style={{ fontSize:10, padding:"4px 10px", borderRadius:20, border:`1px solid ${T.border}`, color:T.muted }}>{t}</span>)}
           </div>
+        )}
+        {onLaunchTimer && timerCfg && (
+          <button onClick={()=>onLaunchTimer(workout, timerFrom)} style={{ width:"100%", marginTop:14, padding:"11px", borderRadius:12, border:`1px solid ${T.sandy}`, background:`${T.sandy}14`, color:T.sandy, fontSize:13, fontWeight:700, cursor:"pointer", fontFamily:T.font, display:"flex", alignItems:"center", justifyContent:"center", gap:7 }}>
+            <span style={{ fontSize:15 }}>◷</span> Cronometrar este WOD
+          </button>
         )}
       </div>
     </div>
@@ -1856,6 +1939,18 @@ function TrainingMenu({ onNav, onBack }) {
           <div style={{ fontSize:16, opacity:0.35, color:T.muted }}>›</div>
         </button>
 
+        <button onClick={()=>onNav("favorites")} style={{ width:"100%", display:"flex", alignItems:"center", gap:14, padding:"14px 16px", borderRadius:14, border:`1px solid ${T.border}`, background:T.snow, textAlign:"left", position:"relative", overflow:"hidden", cursor:"pointer", marginBottom:10, fontFamily:T.font }}>
+          <div style={{ width:40, height:40, borderRadius:10, background:`rgba(248,161,99,0.1)`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:18, color:T.sandy }}>★</div>
+          <div style={{ flex:1 }}><div style={{ fontSize:14, fontWeight:600, color:T.text }}>FAVORITOS</div><div style={{ fontSize:11, color:T.muted, marginTop:2 }}>Tus entrenamientos marcados</div></div>
+          <div style={{ fontSize:16, opacity:0.35, color:T.muted }}>›</div>
+        </button>
+
+        <button onClick={()=>onNav("history")} style={{ width:"100%", display:"flex", alignItems:"center", gap:14, padding:"14px 16px", borderRadius:14, border:`1px solid ${T.border}`, background:T.snow, textAlign:"left", position:"relative", overflow:"hidden", cursor:"pointer", marginBottom:10, fontFamily:T.font }}>
+          <div style={{ width:40, height:40, borderRadius:10, background:`rgba(248,161,99,0.1)`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:18, color:T.sandy }}>◷</div>
+          <div style={{ flex:1 }}><div style={{ fontSize:14, fontWeight:600, color:T.text }}>HISTORIAL</div><div style={{ fontSize:11, color:T.muted, marginTop:2 }}>Entrenamientos recientes</div></div>
+          <div style={{ fontSize:16, opacity:0.35, color:T.muted }}>›</div>
+        </button>
+
         <button onClick={()=>onNav("add")} style={{ width:"100%", display:"flex", alignItems:"center", gap:14, padding:"14px 16px", borderRadius:14, border:`1px solid ${T.border}`, background:T.snow, textAlign:"left", position:"relative", overflow:"hidden", cursor:"pointer", fontFamily:T.font }}>
           <div style={{ width:40, height:40, borderRadius:10, background:`rgba(248,161,99,0.1)`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:18, color:T.sandy }}>＋</div>
           <div style={{ flex:1 }}><div style={{ fontSize:14, fontWeight:600, color:T.text }}>ADD</div><div style={{ fontSize:11, color:T.muted, marginTop:2 }}>Tus entrenamientos personalizados</div></div>
@@ -1957,7 +2052,7 @@ function CreatedBlock({ index, block, onRegenerate }) {
   );
 }
 
-function CreateTraining({ onBack }) {
+function CreateTraining({ onBack, onLaunchTimer }) {
   const [keywords, setKeywords] = useState("");
   const [numBlocks, setNumBlocks] = useState(3);
   const [blockCats, setBlockCats] = useState(["WARMUP","STRENGTH","WOD"]);
@@ -2186,7 +2281,7 @@ function CreateTraining({ onBack }) {
 }
 
 // ─── SEARCH TRAINING ──────────────────────────────────────────────────────────
-function SearchTraining({ onBack }) {
+function SearchTraining({ onBack, onLaunchTimer }) {
   const [query, setQuery] = useState("");
   const [submitted, setSubmitted] = useState("");
   const [activeCats, setActiveCats] = useState(["STRENGTH","WOD","TEAMWOD","ENDURANCE"]);
@@ -2202,6 +2297,7 @@ function SearchTraining({ onBack }) {
     return searchable.filter(w=>{ if(!activeCats.includes(w.cat)) return false; if(!kws.length) return true; const t=[w.label,...w.ejercicios,...w.tags].join(" ").toLowerCase(); return kws.every(k=>t.includes(k)); });
   },[submitted,activeCats,searchable]);
   const current=results[index]||null;
+  useEffect(()=>{ if(current) pushHist(current.id); }, [current?.id]);
   const search=()=>{ setSubmitted(query); setIndex(0); setShowSuggestions(false); };
   
   // Filter suggestions based on input
@@ -2413,7 +2509,7 @@ function SearchTraining({ onBack }) {
         {/* Results */}
         {current && (
           <>
-            <WorkoutCard workout={current} keyword={submitted} />
+            <WorkoutCard workout={current} keyword={submitted} onLaunchTimer={onLaunchTimer} timerFrom="search" />
             <ShareBlock text={buildShareTextSingle(current)} />
             {results.length>1 && (
               <div style={{ display:"flex", gap:8, marginTop:12 }}>
@@ -2743,17 +2839,17 @@ function Stepper({ value, onChange, min=1, max=99 }) {
 }
 const stBtn = { width:32, height:32, borderRadius:"50%", border:`1px solid ${T.border}`, background:T.bg, fontSize:18, color:T.text, display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", fontFamily:"sans-serif" };
 
-function TimerTraining({ onBack }) {
-  const [mode, setMode] = useState("updown"); // updown | interval
+function TimerTraining({ onBack, initial }) {
+  const [mode, setMode] = useState(initial?.mode || "updown"); // updown | interval
   const [phase, setPhase] = useState("config"); // config | active
 
   // UP/DOWN config
-  const [direction, setDirection] = useState("desc");
-  const [updownSec, setUpdownSec] = useState(15*60);
+  const [direction, setDirection] = useState(initial?.direction || "desc");
+  const [updownSec, setUpdownSec] = useState(initial?.mode==="updown" && initial?.seconds!=null ? initial.seconds : 15*60);
 
   // INTERVAL config
-  const [rounds, setRounds] = useState(3);
-  const [intervals, setIntervals] = useState([60]); // array of seconds, max 4
+  const [rounds, setRounds] = useState(initial?.mode==="interval" && initial?.rounds ? initial.rounds : 3);
+  const [intervals, setIntervals] = useState(initial?.mode==="interval" && initial?.intervals?.length ? initial.intervals : [60]); // array of seconds, max 4
 
   // Common
   const [countdownOn, setCountdownOn] = useState(true);
@@ -3213,14 +3309,74 @@ function OpenGamesYear({year, onNav, onBack}) {
 }
 
 // ─── ROOT ─────────────────────────────────────────────────────────────────────
+
+// ─── PANTALLA FAVORITOS (PRIO5 #3) ───────────────────────────────────────────
+function FavoritesScreen({ onBack, onLaunchTimer }) {
+  const [favIds, setFavIds] = useState(loadFavs());
+  const workouts = favIds.map(findWorkoutById).filter(Boolean);
+  // refrescar al volver a montar (por si se quitó un favorito desde la propia card)
+  useEffect(()=>{ const t=setInterval(()=>{ const now=loadFavs(); setFavIds(prev => prev.length!==now.length ? now : prev); }, 800); return ()=>clearInterval(t); }, []);
+  return (
+    <div style={{ minHeight:"100vh", background:T.bg, fontFamily:T.font }}>
+      <PageHeader title="FAVORITOS" sub={workouts.length>0 ? `${workouts.length} guardado${workouts.length!==1?"s":""}` : null} onBack={onBack} />
+      <div style={{ padding:"16px 16px 40px" }}>
+        {workouts.length===0 ? (
+          <div style={{ textAlign:"center", padding:"60px 20px", color:T.muted }}>
+            <div style={{ fontSize:38, marginBottom:14, color:T.sandy }}>★</div>
+            <div style={{ fontSize:15, fontWeight:500, color:T.text, marginBottom:8 }}>Aún no tienes favoritos</div>
+            <div style={{ fontSize:13, lineHeight:1.5 }}>Marca entrenamientos con la estrella ☆<br/>para guardarlos aquí</div>
+          </div>
+        ) : (
+          workouts.map(w => <WorkoutCard key={w.id} workout={w} onLaunchTimer={onLaunchTimer} timerFrom="favorites" />)
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ─── PANTALLA HISTORIAL (PRIO5 #3) ───────────────────────────────────────────
+function HistoryScreen({ onBack, onLaunchTimer }) {
+  const [histIds, setHistIds] = useState(loadHist());
+  const workouts = histIds.map(findWorkoutById).filter(Boolean);
+  const vaciar = () => { clearHist(); setHistIds([]); };
+  return (
+    <div style={{ minHeight:"100vh", background:T.bg, fontFamily:T.font }}>
+      <PageHeader title="HISTORIAL" sub={workouts.length>0 ? `${workouts.length} reciente${workouts.length!==1?"s":""}` : null} onBack={onBack} />
+      <div style={{ padding:"16px 16px 40px" }}>
+        {workouts.length===0 ? (
+          <div style={{ textAlign:"center", padding:"60px 20px", color:T.muted }}>
+            <div style={{ fontSize:38, marginBottom:14, color:T.sandy }}>◷</div>
+            <div style={{ fontSize:15, fontWeight:500, color:T.text, marginBottom:8 }}>Sin historial todavía</div>
+            <div style={{ fontSize:13, lineHeight:1.5 }}>Los entrenamientos que abras<br/>aparecerán aquí automáticamente</div>
+          </div>
+        ) : (
+          <>
+            <button onClick={vaciar} style={{ display:"block", marginLeft:"auto", marginBottom:14, padding:"7px 14px", borderRadius:20, border:`1px solid ${T.border}`, background:"none", color:T.muted, fontSize:12, cursor:"pointer", fontFamily:T.font }}>Limpiar historial</button>
+            {workouts.map(w => <WorkoutCard key={w.id} workout={w} onLaunchTimer={onLaunchTimer} timerFrom="history" />)}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const [screen, setScreen] = useState("home");
   const [theme, setTheme] = useState(getSavedTheme());
+  const [timerConfig, setTimerConfig] = useState(null);
+  const [timerReturn, setTimerReturn] = useState("home");
 
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
     applyTheme(next);
     setTheme(next);
+  };
+
+  // Lanzar el Timer con la config leída de un WOD (o vacío desde la Home)
+  const launchTimer = (workout, from) => {
+    setTimerConfig(workout ? parseWorkoutTimer(workout) : null);
+    setTimerReturn(from || "home");
+    setScreen("timer");
   };
 
   return (
@@ -3231,9 +3387,11 @@ function App() {
       {screen==="officials-menu" && <OfficialsMenu onNav={setScreen} onBack={()=>setScreen("search-menu")} />}
       {screen==="openGames-years" && <OpenGamesYears onNav={setScreen} onBack={()=>setScreen("officials-menu")} />}
       {screen?.startsWith("openGames-year-") && <OpenGamesYear year={parseInt(screen.split('-')[2])} onNav={setScreen} onBack={()=>setScreen("openGames-years")} />}
-      {screen==="create" && <CreateTraining onBack={()=>setScreen("training")} />}
-      {screen==="search" && <SearchTraining onBack={()=>setScreen("search-menu")} />}
-      {screen==="timer"  && <TimerTraining onBack={()=>setScreen("home")} />}
+      {screen==="create" && <CreateTraining onBack={()=>setScreen("training")} onLaunchTimer={launchTimer} />}
+      {screen==="search" && <SearchTraining onBack={()=>setScreen("search-menu")} onLaunchTimer={launchTimer} />}
+      {screen==="favorites" && <FavoritesScreen onBack={()=>setScreen("training")} onLaunchTimer={launchTimer} />}
+      {screen==="history" && <HistoryScreen onBack={()=>setScreen("training")} onLaunchTimer={launchTimer} />}
+      {screen==="timer"  && <TimerTraining onBack={()=>setScreen(timerReturn)} initial={timerConfig} />}
       {screen==="converter" && <UnitConverter onBack={()=>setScreen("home")} />}
       {screen==="add"    && <AddTraining onBack={()=>setScreen("training")} />}
     </>
