@@ -32,7 +32,7 @@
 <body>
   <div id="root"></div>
   <script type="text/babel">
-const { useState, useMemo } = React;
+const { useState, useMemo, useEffect, useRef } = React;
 const WORKOUTS = [
 
 // ─── ENTRENAMIENTO 1 ───────────────────────────────
@@ -1776,9 +1776,9 @@ function HomeBtn({ icon, label, sub, bg, color, subColor, iconBg, accent, timerB
 }
 
 function Home({ onNav, theme, onToggleTheme }) {
-  const [subSpacing, setSubSpacing] = React.useState("0.18em");
+  const [subSpacing, setSubSpacing] = useState("0.18em");
 
-  React.useEffect(() => {
+  useEffect(() => {
     // Calculate exact letter-spacing so WOD GENERATOR matches CROSSFIT width
     const measure = (text, fontSize, fontWeight, letterSpacing) => {
       const el = document.createElement("span");
@@ -1966,8 +1966,6 @@ function CreateTraining({ onBack }) {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [typeModalOpen, setTypeModalOpen] = useState(null);
 
-  // Ejercicios para sugerencias
-  const EXERCISE_SUGGESTIONS = ["snatch","arrancada","power snatch","ps","p.snatch","arrancada fuerza","psnatch","squat snatch","full snatch","clean","cargada","c","pclean","pc","power clean","cargada fuerza","squat clean","jerk","j","push jerk","pj","pjerk","split jerk","thruster","deadlift","dl","dlift","ttb","toes to bar","toes2bar","toes bar","chest to bar","ctb","pull up","pup","bmu","muscle up","bar muscle up","rmu","ring muscle up","handstand push up","hspu","push press","ppress","pp","box jump","bj","bjump","burpee","double under","du","wall ball","wb","row","remo","bike","bike erg","erg","assault","bici","bike ass","run","correr","rope","cuerda","dumbbell","mancuerna","mancuernas","kettlebell","kettle","kb","squat","sentadilla","front squat","front","sentadilla frontal","back squat","back","sentadilla trasera","hs walk","handstand walk","hacer el pino","andar con las manos","wall walk","wall climb","wwalk","wclimb","hs hold","handstand hold"];
 
   const handleNumChange = (n) => {
     setNumBlocks(n);
@@ -2197,8 +2195,6 @@ function SearchTraining({ onBack }) {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const searchable = useMemo(()=>WORKOUTS.filter(w=>w.cat!=="WARMUP"),[]);
   
-  // Ejercicios para sugerencias
-  const EXERCISE_SUGGESTIONS = ["snatch","arrancada","power snatch","ps","p.snatch","arrancada fuerza","psnatch","squat snatch","full snatch","clean","cargada","c","pclean","pc","power clean","cargada fuerza","squat clean","jerk","j","push jerk","pj","pjerk","split jerk","thruster","deadlift","dl","dlift","ttb","toes to bar","toes2bar","toes bar","chest to bar","ctb","pull up","pup","bmu","muscle up","bar muscle up","rmu","ring muscle up","handstand push up","hspu","push press","ppress","pp","box jump","bj","bjump","burpee","double under","du","wall ball","wb","row","remo","bike","bike erg","erg","assault","bici","bike ass","run","correr","rope","cuerda","dumbbell","mancuerna","mancuernas","kettlebell","kettle","kb","squat","sentadilla","front squat","front","sentadilla frontal","back squat","back","sentadilla trasera","hs walk","handstand walk","hacer el pino","andar con las manos","wall walk","wall climb","wwalk","wclimb","hs hold","handstand hold"];
 
   const toggleCat = (cat) => { setActiveCats(prev=>prev.includes(cat)?prev.length>1?prev.filter(c=>c!==cat):prev:[...prev,cat]); setIndex(0); };
   const results = useMemo(()=>{
@@ -2444,8 +2440,10 @@ function SearchTraining({ onBack }) {
         {submitted && results.length===0 && (
           <div style={{ textAlign:"center", padding:40, color:T.muted }}>
             <div style={{ fontSize:32, marginBottom:12 }}>◈</div>
-            <div style={{ fontSize:15, fontWeight:500, color:T.text, marginBottom:8 }}>Sin resultados</div>
-            <div style={{ fontSize:13 }}>Prueba otra búsqueda</div>
+            <div style={{ fontSize:15, fontWeight:500, color:T.text, marginBottom:8 }}>
+              Sin resultados{submitted.trim() ? <> para "<span style={{ color:T.sandy }}>{submitted.trim()}</span>"</> : null}
+            </div>
+            <div style={{ fontSize:13 }}>Prueba con otro ejercicio o cambia el tipo de entrenamiento</div>
           </div>
         )}
       </div>
@@ -2771,7 +2769,7 @@ function TimerTraining({ onBack }) {
   const [curRound, setCurRound] = useState(1);
   const [curInterval, setCurInterval] = useState(0);
   const [intLeft, setIntLeft] = useState(0);
-  const intervalRef = React.useRef(null);
+  const intervalRef = useRef(null);
 
   const totalIntervalSec = intervals.reduce((a,b)=>a+b, 0);
   const totalWorkout = rounds * totalIntervalSec;
@@ -2781,7 +2779,7 @@ function TimerTraining({ onBack }) {
   const updateInterval = (i, sec) => setIntervals(intervals.map((v,idx)=>idx===i?sec:v));
 
   // Lock orientation to landscape on active (best effort)
-  React.useEffect(() => {
+  useEffect(() => {
     if (phase === "active") {
       try {
         if (screen.orientation && screen.orientation.lock) {
@@ -2794,7 +2792,7 @@ function TimerTraining({ onBack }) {
   }, [phase]);
 
   // Keep screen active during timer (Screen Wake Lock API)
-  React.useEffect(() => {
+  useEffect(() => {
     let wakeLock = null;
     const acquireWakeLock = async () => {
       try {
@@ -2861,7 +2859,7 @@ function TimerTraining({ onBack }) {
   };
 
   // Main tick
-  React.useEffect(() => {
+  useEffect(() => {
     if (!running || phase !== "active" || paused) return;
     intervalRef.current = setInterval(() => {
 
