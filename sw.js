@@ -1,16 +1,18 @@
 // Service Worker para CrossTrain-Generator
-// VERSIÓN CORREGIDA: network-first para HTML (evita servir versiones viejas cacheadas)
+// VERSIÓN v5: network-first para HTML + librerías locales (sin dependencia de unpkg).
+// Siempre busca la versión más reciente del index.html antes de usar la caché,
+// para que nunca se quede "pegada" una versión vieja.
 
-const CACHE_NAME = 'crosstrain-v1';
+const CACHE_NAME = 'crosstrain-v5';
 const BASE_URL = '/CrossTrain-Generator/';
 
 const ASSETS = [
   BASE_URL + 'manifest.json',
   BASE_URL + 'icon.png',
   BASE_URL + 'icon-512.png',
-  'https://unpkg.com/react@18/umd/react.production.min.js',
-  'https://unpkg.com/react-dom@18/umd/react-dom.production.min.js',
-  'https://unpkg.com/@babel/standalone/babel.min.js'
+  BASE_URL + 'vendor/react.production.min.js',
+  BASE_URL + 'vendor/react-dom.production.min.js',
+  BASE_URL + 'vendor/babel.min.js'
 ];
 
 // Instalación: cachea solo assets estáticos (NO el index.html)
@@ -22,7 +24,7 @@ self.addEventListener('install', e => {
   );
 });
 
-// Activación: borra caches viejos
+// Activación: borra TODOS los caches viejos
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
@@ -33,18 +35,16 @@ self.addEventListener('activate', e => {
   );
 });
 
-// Fetch
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
 
-  // Solo gestionar peticiones de nuestro dominio o los CDN
-  if (!url.pathname.startsWith(BASE_URL) && !url.hostname.includes('unpkg.com')) {
+  // Solo gestionar peticiones de nuestro propio dominio/carpeta
+  if (!url.pathname.startsWith(BASE_URL)) {
     return;
   }
 
-  // ESTRATEGIA NETWORK-FIRST para navegación y HTML
+  // NETWORK-FIRST para navegación y para el propio index.html.
   // Siempre intenta descargar la versión más reciente ANTES de usar caché.
-  // Esto evita que se quede "pegada" una versión vieja del index.html.
   if (e.request.mode === 'navigate' ||
       e.request.destination === 'document' ||
       url.pathname === BASE_URL ||
@@ -52,7 +52,6 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       fetch(e.request)
         .then(response => {
-          // Guarda una copia fresca para uso offline
           const clone = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(e.request, clone));
           return response;
@@ -67,7 +66,7 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // ESTRATEGIA CACHE-FIRST para el resto (assets estáticos, CDN)
+  // CACHE-FIRST para el resto (librerías de vendor/, iconos, manifest)
   e.respondWith(
     caches.match(e.request).then(cached => {
       if (cached) return cached;

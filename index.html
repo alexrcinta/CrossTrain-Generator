@@ -25,13 +25,13 @@
     * { -webkit-overflow-scrolling:touch; }
     input, textarea, select { -webkit-appearance:none; appearance:none; }
   </style>
-  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="/CrossTrain-Generator/vendor/react.production.min.js"></script>
+  <script src="/CrossTrain-Generator/vendor/react-dom.production.min.js"></script>
+  <script src="/CrossTrain-Generator/vendor/babel.min.js"></script>
 </head>
 <body>
   <div id="root"></div>
-  <script type="text/babel" data-presets="react">
+  <script type="text/babel">
 const { useState, useMemo } = React;
 const WORKOUTS = [
 
@@ -3010,7 +3010,7 @@ root.render(React.createElement(App));
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
+        navigator.serviceWorker.register('/CrossTrain-Generator/sw.js').catch(() => {});
       });
     }
   </script>
