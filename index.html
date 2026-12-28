@@ -1113,6 +1113,186 @@ const WORKOUTS = [
   { id:581, cat:"TEAMWOD", label:"Worm Journey", ejercicios:["Team of 3","EMOM - 21'","- 15 TTB (A y B) | 12 Pull Ups | 9 Chest to Bar","- 15 Worm squat | DeathLift | Lunges","- 15 TTB (B y C) | 12 Pull Ups | 9 Chest to Bar","- 10 Worm Thrusters | STOH | Hang C&J","- 15 TTB (C y A) | 12 Pull Ups | 9 Chest to Bar","- 5 Worm Clean & Jerk","- REST"], tags:["worm","ttb","toes to bar","chest to bar","ctb","pull ups","team","team of 3","team 3"] }
 ];
 
+// ============================================
+// EXERCISES STRUCTURED - PRIO5 #1 & #2
+// Estructura jerárquica con búsqueda inteligente
+// ============================================
+const EXERCISES_STRUCTURED = [
+  { id:1, name:"SNATCH", category:"WeightLifting", variants:[
+    { type:"squat", label:"Squat Snatch", difficulty:"RX", aliases:["squat snatch","full snatch","snatch","arrancada"] },
+    { type:"power", label:"Power Snatch", difficulty:"Intermediate", aliases:["power snatch","ps","p.snatch","arrancada fuerza","psnatch","power sn"] },
+    { type:"drop", label:"Drop Snatch", difficulty:"Intermediate", aliases:["drop snatch","snatch"] },
+    { type:"balance", label:"Snatch Balance", difficulty:"Intermediate", aliases:["snatch balance","balance"] }
+  ]},
+  { id:2, name:"CLEAN", category:"WeightLifting", variants:[
+    { type:"squat", label:"Squat Clean", difficulty:"RX", aliases:["squat clean","clean","cargada","c"] },
+    { type:"power", label:"Power Clean", difficulty:"Intermediate", aliases:["power clean","pc","pclean","cargada fuerza"] }
+  ]},
+  { id:3, name:"JERK", category:"WeightLifting", variants:[
+    { type:"push", label:"Push Jerk", difficulty:"Intermediate", aliases:["push jerk","pj","pjerk"] },
+    { type:"split", label:"Split Jerk", difficulty:"RX", aliases:["split jerk"] }
+  ]},
+  { id:10, name:"HANDSTAND PUSH UP", category:"Gymnastics", variants:[
+    { type:"strict", label:"HSPU Strict", difficulty:"RX", aliases:["handstand push up","hspu","strict hspu"] },
+    { type:"kipping", label:"HSPU", difficulty:"Intermediate", aliases:["kipping hspu","k.hspu"] }
+  ]},
+  { id:11, name:"HANDSTAND WALK", category:"Gymnastics", variants:[
+    { type:"distance", label:"Handstand Walk", difficulty:"RX", aliases:["hs walk","handstand walk","hacer el pino","andar con las manos","hsw"] }
+  ]},
+  { id:12, name:"WALL WALK", category:"Gymnastics", variants:[
+    { type:"standard", label:"Wall Walk", difficulty:"Intermediate", aliases:["wall walk","wall climb","wwalk","wclimb"] }
+  ]},
+  { id:13, name:"MUSCLE UP", category:"Gymnastics", variants:[
+    { type:"bar", label:"Bar Muscle Up", difficulty:"RX", aliases:["bmu","muscle up","bar muscle up"] },
+    { type:"ring", label:"Ring Muscle Up", difficulty:"RX", aliases:["rmu","ring muscle up"] }
+  ]},
+  { id:14, name:"PULL UP", category:"Gymnastics", variants:[
+    { type:"standard", label:"Pull Up", difficulty:"Scaled", aliases:["pull up","pup","strict pull up"] }
+  ]},
+  { id:15, name:"TOES TO BAR", category:"Gymnastics", variants:[
+    { type:"standard", label:"Toes to Bar", difficulty:"Intermediate", aliases:["ttb","toes to bar","toes2bar","toes bar"] }
+  ]},
+  { id:16, name:"CHEST TO BAR", category:"Gymnastics", variants:[
+    { type:"standard", label:"Chest to Bar", difficulty:"RX", aliases:["chest to bar","ctb","c2b"] }
+  ]},
+  { id:47, name:"RING DIPS", category:"Gymnastics", variants:[
+    { type:"standard", label:"Ring Dips", difficulty:"Scaled", aliases:["ring dips","ring dip"] }
+  ]},
+  { id:50, name:"L-SIT", category:"Gymnastics", variants:[
+    { type:"hold", label:"L-Sit Hold", difficulty:"Scaled", aliases:["l-sit hold","l sit hold"] },
+    { type:"up", label:"L-Sit Up", difficulty:"Scaled", aliases:["l-sit up","l sit up"] }
+  ]},
+  { id:20, name:"DEADLIFT", category:"Strength & Power", variants:[
+    { type:"conventional", label:"Deadlift", difficulty:"Scaled", aliases:["deadlift","dl","dlift"] },
+    { type:"sumo", label:"Sumo Deadlift", difficulty:"Scaled", aliases:["sumo deadlift","sdl"] },
+    { type:"sumo_high_pull", label:"Sumo Deadlift High Pull", difficulty:"Scaled", aliases:["sumo deadlift high pull","sdlhp"] }
+  ]},
+  { id:21, name:"FRONT SQUAT", category:"Strength & Power", variants:[
+    { type:"standard", label:"Front Squat", difficulty:"Intermediate", aliases:["front squat","front","sentadilla frontal"] }
+  ]},
+  { id:22, name:"BACK SQUAT", category:"Strength & Power", variants:[
+    { type:"standard", label:"Back Squat", difficulty:"Intermediate", aliases:["back squat","back","sentadilla trasera"] }
+  ]},
+  { id:23, name:"THRUSTER", category:"Strength & Power", variants:[
+    { type:"standard", label:"Thruster", difficulty:"Intermediate", aliases:["thruster"] }
+  ]},
+  { id:24, name:"PUSH PRESS", category:"Strength & Power", variants:[
+    { type:"standard", label:"Push Press", difficulty:"Intermediate", aliases:["push press","ppress","pp"] }
+  ]},
+  { id:25, name:"BENCH PRESS", category:"Strength & Power", variants:[
+    { type:"standard", label:"Bench Press", difficulty:"Scaled", aliases:["bench press","bp"] },
+    { type:"dumbbell", label:"DB Bench Press", difficulty:"Scaled", aliases:["db bench press","bench press"] }
+  ]},
+  { id:26, name:"LUNGE", category:"Strength & Power", variants:[
+    { type:"standard", label:"Lunge", difficulty:"Scaled", aliases:["lunge","lunges","alt lunge"] },
+    { type:"reverse", label:"Reverse Lunge", difficulty:"Scaled", aliases:["reverse lunge","kb reverse lunge"] },
+    { type:"walking", label:"Walking Lunge", difficulty:"Scaled", aliases:["walking lunge"] },
+    { type:"overhead", label:"Overhead Lunge", difficulty:"Intermediate", aliases:["overhead lunge","oh lunge"] }
+  ]},
+  { id:27, name:"OVERHEAD SQUAT", category:"Strength & Power", variants:[
+    { type:"standard", label:"Overhead Squat", difficulty:"Intermediate", aliases:["overhead squat","ohs","oh squat"] }
+  ]},
+  { id:28, name:"CLUSTER", category:"Strength & Power", variants:[
+    { type:"standard", label:"Cluster", difficulty:"Intermediate", aliases:["cluster"] }
+  ]},
+  { id:55, name:"KETTLEBELL SWING", category:"Strength & Power", variants:[
+    { type:"standard", label:"Kettlebell Swing", difficulty:"Scaled", aliases:["kettlebell swing","kb swing","swing"] }
+  ]},
+  { id:56, name:"DEVIL PRESS", category:"Strength & Power", variants:[
+    { type:"standard", label:"Devil Press", difficulty:"Scaled", aliases:["devil press","devil"] }
+  ]},
+  { id:30, name:"BIKE", category:"Cardio", variants:[
+    { type:"assault", label:"Assault Bike", difficulty:"Scaled", aliases:["bike","assault","assault bike","bici","bike ass","air bike"] },
+    { type:"erg", label:"Erg Bike", difficulty:"Scaled", aliases:["bike erg","erg","erg bike"] }
+  ]},
+  { id:31, name:"SKI", category:"Cardio", variants:[
+    { type:"standard", label:"Ski", difficulty:"Scaled", aliases:["ski","ski erg"] }
+  ]},
+  { id:32, name:"SHUTTLE RUN", category:"Cardio", variants:[
+    { type:"standard", label:"Shuttle Run", difficulty:"Scaled", aliases:["shuttle run","shuttle"] }
+  ]},
+  { id:33, name:"ROW", category:"Cardio", variants:[
+    { type:"standard", label:"Row", difficulty:"Scaled", aliases:["row","remo"] }
+  ]},
+  { id:34, name:"RUN", category:"Cardio", variants:[
+    { type:"standard", label:"Run", difficulty:"Scaled", aliases:["run","correr"] }
+  ]},
+  { id:40, name:"ROPE", category:"Accessories", variants:[
+    { type:"standard", label:"Rope", difficulty:"RX", aliases:["rope","cuerda","rope climb"] },
+    { type:"legless", label:"Rope Legless", difficulty:"RX", aliases:["legless","rope","rope legless"] }
+  ]},
+  { id:41, name:"UNDERS", category:"Accessories", variants:[
+    { type:"single", label:"Single Under", difficulty:"Scaled", aliases:["single under","su","unders"] },
+    { type:"double", label:"Double Under", difficulty:"Intermediate", aliases:["double under","du"] },
+    { type:"crossover", label:"Crossovers", difficulty:"Intermediate", aliases:["crossover","crossovers","XO"] },
+    { type:"double_crossover", label:"Double Crossovers", difficulty:"Intermediate", aliases:["double crossover","double crossovers","DUXO"] },
+    { type:"triple", label:"Triple Under", difficulty:"Intermediate", aliases:["triple under","tu"] }
+  ]},
+  { id:42, name:"BOX JUMP", category:"Accessories", variants:[
+    { type:"standard", label:"Box Jump", difficulty:"Scaled", aliases:["box jump","bj","bjump"] }
+  ]},
+  { id:43, name:"BURPEE", category:"Accessories", variants:[
+    { type:"standard", label:"Burpee", difficulty:"Intermediate", aliases:["burpee"] }
+  ]},
+  { id:44, name:"WALL BALL", category:"Accessories", variants:[
+    { type:"standard", label:"Wall Ball", difficulty:"Scaled", aliases:["wall ball","wb"] }
+  ]},
+  { id:45, name:"DUMBBELL", category:"Accessories", variants:[
+    { type:"standard", label:"Dumbbell", difficulty:"Scaled", aliases:["dumbbell","mancuerna","mancuernas"] }
+  ]},
+  { id:46, name:"KETTLEBELL", category:"Accessories", variants:[
+    { type:"standard", label:"Kettlebell", difficulty:"Scaled", aliases:["kettlebell","kettle","kb"] }
+  ]},
+  { id:49, name:"GHD", category:"Accessories", variants:[
+    { type:"sit_up", label:"GHD Sit Up", difficulty:"Scaled", aliases:["ghd sit up","ghd","ghd abs"] },
+    { type:"back_extension", label:"GHD Back Extension", difficulty:"Scaled", aliases:["ghd back extension","ghd extension","ghd back"] }
+  ]},
+  { id:51, name:"GOBLET SQUAT", category:"Accessories", variants:[
+    { type:"dumbbell", label:"Goblet Squat (DB)", difficulty:"Scaled", aliases:["goblet squat","goblet","gs","db goblet"] },
+    { type:"kettlebell", label:"Goblet Squat (KB)", difficulty:"Scaled", aliases:["kb goblet squat"] }
+  ]},
+  { id:52, name:"SLAM BALL", category:"Accessories", variants:[
+    { type:"clean", label:"Slam Ball Clean", difficulty:"Intermediate", aliases:["slam ball clean","slam ball"] },
+    { type:"bear_carry", label:"Slam Ball Bear Carry", difficulty:"Intermediate", aliases:["slam ball bear carry"] },
+    { type:"squat", label:"Slam Ball Squat", difficulty:"Intermediate", aliases:["slam ball squat"] }
+  ]},
+  { id:53, name:"FARMER CARRY", category:"Accessories", variants:[
+    { type:"dumbbell", label:"Farmer Carry (DB)", difficulty:"Scaled", aliases:["farmer carry","db farmer carry"] },
+    { type:"kettlebell", label:"Farmer Carry (KB)", difficulty:"Scaled", aliases:["kb farmer carry"] }
+  ]},
+  { id:54, name:"PISTOL", category:"Accessories", variants:[
+    { type:"standard", label:"Pistol", difficulty:"RX", aliases:["pistol","alt pistol"] }
+  ]}
+];
+
+// Búsqueda inteligente con ranking: exacta(100) > empieza por(80) > contiene(50)
+function calculateRelevance(alias, query) {
+  if (alias === query) return 100;
+  if (alias.startsWith(query)) return 80;
+  return 50;
+}
+
+function searchExercises(query) {
+  if (!query || query.trim().length === 0) return [];
+  const q = query.toLowerCase().trim();
+  const results = [];
+  EXERCISES_STRUCTURED.forEach(exercise => {
+    exercise.variants.forEach(variant => {
+      const matchedAlias = variant.aliases.find(alias => alias.toLowerCase().includes(q));
+      if (matchedAlias) {
+        results.push({
+          exercise: exercise.name,
+          variant: variant.label,
+          category: exercise.category,
+          difficulty: variant.difficulty,
+          relevance: calculateRelevance(matchedAlias.toLowerCase(), q)
+        });
+      }
+    });
+  });
+  return results.sort((a, b) => b.relevance - a.relevance).slice(0, 7);
+}
+
 const WARMUP_DB = {
   // Core/Abdomen — siempre disponibles para Parte A
   core: [
@@ -1396,14 +1576,45 @@ function generateBlock(cat, keywords) {
 }
 
 // ─── DESIGN TOKENS ────────────────────────────────────────────────────────────
-const T = {
-  bg:"#FFFAFA", surface:"#F5EFEA", surface2:"#EDE5DF",
+// ─── TEMAS: claro y oscuro (PRIO5 #5) ───────────────────────────────────────
+const FONT = "-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,sans-serif";
+
+const LIGHT = {
+  bg:"#FFFAFA", snow:"#FFFFFF", surface:"#F5EFEA", surface2:"#EDE5DF",
   border:"#E8DDD7", border2:"#D4C8C0",
   text:"#312F2F", muted:"#9A8880", dim:"#BFA095",
   sandy:"#F8A163", taupe:"#BFA095", petal:"#DECEC5", graphite:"#312F2F",
   green:"#7A9E8A", red:"#C4776A", blue:"#7A8E9E", purple:"#9A8880",
-  font:"-apple-system,'SF Pro Display','SF Pro Text',BlinkMacSystemFont,sans-serif",
+  font:FONT,
 };
+
+const DARK = {
+  bg:"#1C1A1A", snow:"#262323", surface:"#2A2727", surface2:"#332F2F",
+  border:"#3D3838", border2:"#4A4444",
+  text:"#F0EBE8", muted:"#A89A92", dim:"#8A7A72",
+  sandy:"#F8A163", taupe:"#BFA095", petal:"#4A4040", graphite:"#F0EBE8",
+  green:"#8FB8A2", red:"#D88B7E", blue:"#8FA3B5", purple:"#A89A92",
+  font:FONT,
+};
+
+// T mantiene SIEMPRE la misma referencia (todos los T.xxx del código siguen válidos);
+// solo cambian sus valores al alternar el tema.
+const T = { ...LIGHT };
+
+function getSavedTheme() {
+  try { return localStorage.getItem("wodgen_theme") === "dark" ? "dark" : "light"; }
+  catch(e) { return "light"; }
+}
+
+function applyTheme(mode) {
+  const src = mode === "dark" ? DARK : LIGHT;
+  Object.keys(src).forEach(k => { T[k] = src[k]; });
+  try { localStorage.setItem("wodgen_theme", mode); } catch(e) {}
+  try { document.body.style.background = T.bg; } catch(e) {}
+}
+
+// Aplicar el tema guardado antes de renderizar
+applyTheme(getSavedTheme());
 
 const CAT_META = {
   WARMUP:    { label:"Warm Up",           color:"#7A9E8A", bg:"#7A9E8A18", icon:"🔥" },
@@ -1559,7 +1770,7 @@ function HomeBtn({ icon, label, sub, bg, color, subColor, iconBg, accent, timerB
   );
 }
 
-function Home({ onNav }) {
+function Home({ onNav, theme, onToggleTheme }) {
   const [subSpacing, setSubSpacing] = React.useState("0.18em");
 
   React.useEffect(() => {
@@ -1589,9 +1800,17 @@ function Home({ onNav }) {
       overflow:"hidden",
     }}>
       {/* Brand */}
-      <div style={{ padding:"20px 24px 16px", borderBottom:`1px solid ${T.border}`, flexShrink:0 }}>
-        <div style={{ fontSize:36, fontWeight:700, color:T.text, letterSpacing:"-1px", lineHeight:1 }}>CROSSFIT</div>
-        <div style={{ fontSize:13, fontWeight:300, color:T.muted, letterSpacing:subSpacing, marginTop:4 }}>WOD GENERATOR</div>
+      <div style={{ padding:"20px 24px 16px", borderBottom:`1px solid ${T.border}`, flexShrink:0, display:"flex", alignItems:"flex-start", justifyContent:"space-between" }}>
+        <div>
+          <div style={{ fontSize:36, fontWeight:700, color:T.text, letterSpacing:"-1px", lineHeight:1 }}>CROSSFIT</div>
+          <div style={{ fontSize:13, fontWeight:300, color:T.muted, letterSpacing:subSpacing, marginTop:4 }}>WOD GENERATOR</div>
+        </div>
+        <button onClick={onToggleTheme} aria-label="Cambiar tema" style={{
+          width:40, height:40, borderRadius:12, flexShrink:0,
+          background:T.surface, border:`1px solid ${T.border}`,
+          display:"flex", alignItems:"center", justifyContent:"center",
+          fontSize:18, color:T.sandy, cursor:"pointer", fontFamily:T.font, padding:0
+        }}>{theme === "dark" ? "◐" : "◑"}</button>
       </div>
 
       {/* Question */}
@@ -1754,12 +1973,10 @@ function CreateTraining({ onBack }) {
   const regenerate = (i) => setGenerated(prev => { const n=[...prev]; n[i]=generateBlock(blockCats[i],keywords); return n; });
 
   // Filter suggestions based on input
-  const filteredSuggestions = keywords.trim().length > 0 
-    ? EXERCISE_SUGGESTIONS.filter(s => s.toLowerCase().includes(keywords.toLowerCase()))
-    : [];
+  const filteredSuggestions = searchExercises(keywords);
 
   const addSuggestion = (suggestion) => {
-    setKeywords(suggestion);
+    setKeywords(suggestion.variant);
     setShowSuggestions(false);
   };
 
@@ -1802,9 +2019,9 @@ function CreateTraining({ onBack }) {
                     marginTop:"-4px",
                     boxShadow:"0 4px 12px rgba(0,0,0,0.1)"
                   }}>
-                    {filteredSuggestions.map(suggestion => (
+                    {filteredSuggestions.map((suggestion, i) => (
                       <div
-                        key={suggestion}
+                        key={suggestion.variant + i}
                         onClick={() => addSuggestion(suggestion)}
                         style={{
                           padding:"10px 14px",
@@ -1812,12 +2029,17 @@ function CreateTraining({ onBack }) {
                           cursor:"pointer",
                           fontSize:13,
                           color:T.text,
-                          transition:"all 0.2s"
+                          transition:"all 0.2s",
+                          display:"flex",
+                          alignItems:"center",
+                          justifyContent:"space-between",
+                          gap:8
                         }}
-                        onMouseEnter={e => e.target.style.background = T.surface}
-                        onMouseLeave={e => e.target.style.background = "white"}
+                        onMouseEnter={e => e.currentTarget.style.background = T.surface}
+                        onMouseLeave={e => e.currentTarget.style.background = "white"}
                       >
-                        <span style={{color:T.sandy, fontWeight:600}}>{suggestion}</span>
+                        <span style={{color:T.sandy, fontWeight:600}}>{suggestion.variant}</span>
+                        <span style={{color:T.muted, fontSize:10}}>{suggestion.category}</span>
                       </div>
                     ))}
                   </div>
@@ -1982,12 +2204,10 @@ function SearchTraining({ onBack }) {
   const search=()=>{ setSubmitted(query); setIndex(0); setShowSuggestions(false); };
   
   // Filter suggestions based on input
-  const filteredSuggestions = query.trim().length > 0 
-    ? EXERCISE_SUGGESTIONS.filter(s => s.toLowerCase().includes(query.toLowerCase()))
-    : [];
+  const filteredSuggestions = searchExercises(query);
 
   const selectSuggestion = (suggestion) => {
-    setQuery(suggestion);
+    setQuery(suggestion.variant);
     setShowSuggestions(false);
   };
   
@@ -2045,9 +2265,9 @@ function SearchTraining({ onBack }) {
                 marginTop:"-4px",
                 boxShadow:"0 4px 12px rgba(0,0,0,0.1)"
               }}>
-                {filteredSuggestions.map(suggestion => (
+                {filteredSuggestions.map((suggestion, i) => (
                   <div
-                    key={suggestion}
+                    key={suggestion.variant + i}
                     onClick={() => selectSuggestion(suggestion)}
                     style={{
                       padding:"10px 14px",
@@ -2055,12 +2275,17 @@ function SearchTraining({ onBack }) {
                       cursor:"pointer",
                       fontSize:13,
                       color:T.text,
-                      transition:"all 0.2s"
+                      transition:"all 0.2s",
+                      display:"flex",
+                      alignItems:"center",
+                      justifyContent:"space-between",
+                      gap:8
                     }}
-                    onMouseEnter={e => e.target.style.background = T.surface}
-                    onMouseLeave={e => e.target.style.background = "white"}
+                    onMouseEnter={e => e.currentTarget.style.background = T.surface}
+                    onMouseLeave={e => e.currentTarget.style.background = "white"}
                   >
-                    <span style={{color:T.sandy, fontWeight:600}}>{suggestion}</span>
+                    <span style={{color:T.sandy, fontWeight:600}}>{suggestion.variant}</span>
+                    <span style={{color:T.muted, fontSize:10}}>{suggestion.category}</span>
                   </div>
                 ))}
               </div>
@@ -2987,9 +3212,17 @@ function OpenGamesYear({year, onNav, onBack}) {
 // ─── ROOT ─────────────────────────────────────────────────────────────────────
 function App() {
   const [screen, setScreen] = useState("home");
+  const [theme, setTheme] = useState(getSavedTheme());
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    setTheme(next);
+  };
+
   return (
     <>
-      {screen==="home"   && <Home onNav={setScreen} />}
+      {screen==="home"   && <Home onNav={setScreen} theme={theme} onToggleTheme={toggleTheme} />}
       {screen==="training" && <TrainingMenu onNav={setScreen} onBack={()=>setScreen("home")} />}
       {screen==="search-menu" && <SearchMenu onNav={setScreen} onBack={()=>setScreen("training")} />}
       {screen==="officials-menu" && <OfficialsMenu onNav={setScreen} onBack={()=>setScreen("search-menu")} />}
