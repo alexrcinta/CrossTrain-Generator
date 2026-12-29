@@ -36,7 +36,7 @@ const { useState, useMemo, useEffect, useRef } = React;
 const WORKOUTS = [
 
 // ─── ENTRENAMIENTO 1 ───────────────────────────────
-{ id:1, cat:"STRENGTH", label:"Shoulder Press / Jerk", ejercicios:["3 Push Press + 7 Push Jerk","REST 2-1:30-1:30 SG","Bajando 1 rep del PP al 80%"], tags:["push press","jerk","hombros"] },
+{ id:1, cat:"STRENGTH", label:"Shoulder Press / Jerk", ejercicios:["3 Push Press + 7 Push Jerk","REST 2-1:30-1:30 SG","Bajando 1 rep del Push Press al 80%"], tags:["push press","jerk","hombros","pp","push jerk","pj","shoulder press","sp"] },
 { id:2, cat:"STRENGTH", label:"Power Snatch T&G", ejercicios:["6x40% / 6x50% / 6x60%","4x70% / 4x70%","2x75% / 2x75%"], tags:["snatch","power snatch","técnica"] },
 { id:3, cat:"WOD", label:"6 Rondas — Pistol + Power Snatch", ejercicios:["12 Alt Pistol","6 Power Snatch 75-60/50-42 kg"], tags:["pistol","snatch","power snatch","wod"], fmt:"RONDAS", tiempo:"6 rondas" },
 { id:4, cat:"WOD", label:"2 Rondas — Gymnastics Complex", ejercicios:["Ronda 1: 6 Wall Climb + 20 Toes to Bar + 10 Bar Muscle Up","Ronda 2: 6 Wall Climb + 10 Toes to Bar + 5 Bar Muscle Up"], tags:["wall climb","t2bar","bar mu","gimnasia","wod","toes to bar","ttb","wc","bar muscle up","bmu","muscle up","mu"], fmt:"RONDAS", tiempo:"2 rondas" },
@@ -51,7 +51,7 @@ const WORKOUTS = [
 
 // ─── ENTRENAMIENTO 3 ────────────────────────────────
 { id:11, cat:"STRENGTH", label:"Back Squat", ejercicios:["3x70% / 3x75% / 2x3x80% / 2x2x85%"], tags:["back squat","squat","fuerza","piernas"] },
-{ id:12, cat:"WOD", label:"For Time — Shuttle + Bar Complex + Snatch", ejercicios:["Shuttle Run: 8x10m + 6x20m + 4x30m","Rest 1 min","8 Bar Complex (1 Toes to Bar + 1 Chest to Bar + 1 Bar Muscle Up) + 50 Double Under Crossover + 8 Bar Complex","Rest 1 min","TC 4 min: Snatch + 2 Hang Snatch"], tags:["shuttle run","t2bar","c2bar","bar mu","snatch","du","wod","for time","toes to bar","ttb","chest to bar","ctb","double under","bar muscle up","bmu","muscle up","mu"], fmt:"FOR TIME" },
+{ id:12, cat:"WOD", label:"For Time — Shuttle + Bar Complex + Snatch", ejercicios:["Shuttle Run: 8x10m + 6x20m + 4x30m","Rest 1 min","8 Bar Complex (1 Toes to Bar + 1 Chest to Bar + 1 Bar Muscle Up) + 50 Double Under Crossover + 8 Bar Complex","Rest 1 min","Time Cap 4 min: Snatch + 2 Hang Snatch"], tags:["shuttle run","t2bar","c2bar","bar mu","snatch","du","wod","for time","toes to bar","ttb","chest to bar","ctb","double under","bar muscle up","bmu","muscle up","mu"], fmt:"FOR TIME" },
 { id:13, cat:"WOD", label:"WOD — Handstand Push Up + Burpees", ejercicios:["15-12-9 Strict Handstand Push Up + 6-9-12 Handstand Push Up","21 Burpees Face Over The Bar"], tags:["hspu","strict hspu","burpees","gimnasia","wod","handstand push up"] },
 { id:14, cat:"WOD", label:"Intervalos — Chest to Bar + Double Under + Clean & Jerk", ejercicios:["3 Rondas 1:30 ON / 1:30 OFF:","20-15 Chest to Bar","30H Double Under","Max Clean and Jerk 80/55 kg"], tags:["c2bar","du","clean","jerk","clean and jerk","wod","opcional","chest to bar","ctb","double under"], fmt:"INTERVALOS" },
 { id:15, cat:"ENDURANCE", label:"3 Rondas — Run + GHD + Row", ejercicios:["3 RONDAS:","400m Carrera","20 V","30-20 GHD","20 V","400m Row"], tags:["run","ghd","row","endurance"], fmt:"RONDAS", tiempo:"3 rondas" },
@@ -73,7 +73,7 @@ const WORKOUTS = [
 { id:25, cat:"WOD", label:"5 Rondas — Bike + Snatch", ejercicios:["5 RONDAS:","12/10 Cal Assault Bike","6 Snatch (adaptable)"], tags:["bike","snatch","wod","assault bike","assault","ass","air bike"], fmt:"RONDAS", tiempo:"5 rondas" },
 
 // ─── ENTRENAMIENTO 7 ─────────────────────────────
-{ id:26, cat:"WARMUP", label:"Warm Up — Hombro ATY", ejercicios:["ATY Gomas Hombro","10 Rotadores Externos","15-15 SG Isométrico Rotador Interno","15 Jalón Goma","10-10 Dorsal Gomas"], tags:["warmup","hombros","gomas"], fmt:"WARM UP" },
+{ id:26, cat:"WARMUP", label:"Warm Up", ejercicios:["ATY Gomas Hombro","10 Rotadores Externos","15-15 SG Isométrico Rotador Interno","15 Jalón Goma","10-10 Dorsal Gomas"], tags:["warmup","hombros","gomas"], fmt:"WARM UP" },
 { id:27, cat:"STRENGTH", label:"Squat Clean EMOM", ejercicios:["EMOM 1 min (1º Squat Clean | 2º Rest):","3x60% / 3x70% / 2x75% / 2x75% / 2x80% / 2x80% / 1x85%","Intenta utilizar todo el minuto para levantar"], tags:["squat clean","clean","emom","técnica"], fmt:"EMOM", tiempo:"30 min" },
 { id:28, cat:"WOD", label:"WOD — GHD + Déficit Handstand Push Up", ejercicios:["30 GHD","25-20-15 Déficit Handstand Push Up Paralelas 20/12 cm"], tags:["ghd","hspu","déficit hspu","gimnasia","wod","handstand push up"] },
 { id:29, cat:"WOD", label:"3 Rondas — Chest to Bar + Sandbag", ejercicios:["3 RONDAS:","30-24-18 Chest to Bar","20 Sandbag Carry (5-5m)","10-8-6 Sandbag Clean"], tags:["c2bar","sandbag","wod","chest to bar","ctb"], fmt:"RONDAS", tiempo:"3 rondas" },
@@ -95,7 +95,7 @@ const WORKOUTS = [
 { id:35, cat:"ENDURANCE", label:"Running — Ritmos 5K/2K", ejercicios:["1km Lento","800m Ritmo 5K","200m Andar","400m Ritmo 2K","Rest 2 min"], tags:["run","running","endurance","5k"] },
 
 // ─── ENTRENAMIENTO 13 ─────────────────────────────
-{ id:36, cat:"WARMUP", label:"Warm Up — ABD + Hombro + Fuerza", ejercicios:["3 RONDAS:","20 Hollow Hold + 20 Hollow Rock + 15-15 Hollow Lat","20-20 SG Plancha Lat","15 GHD Lumb Peso","60 SG HS Hold","10 Curl Bíceps","15-10 Push Up Paralelas","10-8 Strict Pull Up","10 Elevaciones Frontales DB"], tags:["warmup","core","hombros","hollow"], fmt:"WARM UP" },
+{ id:36, cat:"WARMUP", label:"Warm Up — Abdomen + Hombro + Fuerza", ejercicios:["3 RONDAS:","20 Hollow Hold + 20 Hollow Rock + 15-15 Hollow Lat","20-20 SG Plancha Lat","15 GHD Lumb Peso","60 SG Handstand Hold","10 Curl Bíceps","15-10 Push Up Paralelas","10-8 Strict Pull Up","10 Elevaciones Frontales DB"], tags:["warmup","core","hombros","hollow","handstand hold","hs hold"], fmt:"WARM UP" },
 { id:37, cat:"STRENGTH", label:"Snatch + 2 Hang Snatch", ejercicios:["Snatch + 2 Hang Snatch:","40% / 50% / 60% / 70% / 75%","4 min para mejor repetición"], tags:["snatch","hang snatch","técnica"] },
 { id:38, cat:"WOD", label:"3 Rondas — Bike + DB Complex + Ring Muscle Up", ejercicios:["3 RONDAS:","15/12 Cal Assault Bike","9 Front Squat 2DB 22/17 kg","12 Hang Clean 2DB","15 Shoulder to OH 2DB","9-7 (5-3) Heavy Ring Muscle Up"], tags:["bike","front squat","hang clean","ring mu","wod","ring muscle up","rmu","assault bike","assault","ass","air bike"], fmt:"RONDAS", tiempo:"3 rondas" },
 { id:39, cat:"WOD", label:"5 Rondas — OH Lunge + Bench + Sled", ejercicios:["5 RONDAS:","10m OH Lunge 60-50/42-35 kg","10 Bench Press 80-70/55-50 kg","20m Sled Push 100-80/70-50 kg"], tags:["oh lunge","bench press","sled","wod"], fmt:"RONDAS", tiempo:"5 rondas" },
@@ -155,7 +155,7 @@ const WORKOUTS = [
 // ─── ENTRENAMIENTO 29 ────────────────────────────────
 { id:62, cat:"STRENGTH", label:"Power Clean Tacos Altos", ejercicios:["3x50% / 3x60% / 2x2x70% / 2x2x75% / 2x2x80%"], tags:["clean","power clean","técnica","tacos"] },
 { id:63, cat:"WOD", label:"12 Min EMOM — Row + Burpees + Snatch + Chest to Bar", ejercicios:["12 MIN EMOM:","1º 24-20/20-16 Cal Row","2º 10 Burpees Lat Row + 6-4 Snatch 85-70/60-50 kg","3º 25-20 Chest to Bar","4º-5º Rest"], tags:["row","snatch","c2bar","burpees","emom","wod","chest to bar","ctb"], fmt:"EMOM", tiempo:"12 min" },
-{ id:64, cat:"WOD", label:"4 Rondas — Bike + Shoulder to Overhead + Box Jump", ejercicios:["4 RONDAS:","15/12 Cal Assault Bike","21 Shoulder to OH 2DB 25-22/20-17 kg","21 Box Jump Over (plio OK)","Rest 1 min"], tags:["bike","shoulder to oh","box jump","wod","stoh","shoulder to overhead","s2oh","assault bike","assault","ass","air bike"], fmt:"RONDAS", tiempo:"4 rondas" },
+{ id:64, cat:"WOD", label:"4 Rondas — Bike + Shoulder to Overhead + Box Jump", ejercicios:["4 RONDAS:","15/12 Cal Assault Bike","21 Shoulder to OH 2DB 25-22/20-17 kg","21 Box Jump Over","Rest 1 min"], tags:["bike","shoulder to oh","box jump","wod","stoh","shoulder to overhead","s2oh","assault bike","assault","ass","air bike"], fmt:"RONDAS", tiempo:"4 rondas" },
 { id:65, cat:"WOD", label:"3 Rondas — Sit Up + Shuttle + Toes to Bar + Ring Dips", ejercicios:["3 RONDAS:","20 Sit Up","1-2-3 Shuttle Run","20 Toes to Bar","20/15 Push Up","1-2-3 Shuttle Run","15/10 Ring Dips"], tags:["sit up","shuttle run","t2bar","ring dips","wod","toes to bar","ttb"], fmt:"RONDAS", tiempo:"3 rondas" },
 
 // ─── ENTRENAMIENTO 30 ───────────────────────────────
@@ -171,7 +171,7 @@ const WORKOUTS = [
 { id:69, cat:"WOD", label:"5 Rondas — Double Under + Handstand Walk", ejercicios:["5 RONDAS:","30 Heavy Double Under","2 Rampas Handstand Walk","20m Handstand Walk"], tags:["du","hs walk","gimnasia","wod","hsw","handstand walk","double under"], fmt:"RONDAS", tiempo:"5 rondas" },
 
 // ─── ENTRENAMIENTO 34 ─────────────────────────────────
-{ id:70, cat:"WARMUP", label:"Warm Up — Hombro + GHD", ejercicios:["3 RONDAS:","8-8 Shoulder Press 1KB Boca Abajo","1 min HS Hold Cara Pared","8 Row Ring Pausa","12 Lumb Tronco GHD"], tags:["warmup","hombros","ghd"], fmt:"WARM UP" },
+{ id:70, cat:"WARMUP", label:"Warm Up — Hombro + GHD", ejercicios:["3 RONDAS:","8-8 Shoulder Press 1KB Boca Abajo","1 min Handstand Hold Cara Pared","8 Row Ring Pausa","12 Lumb Tronco GHD"], tags:["warmup","hombros","ghd","handstand hold","hs hold"], fmt:"WARM UP" },
 { id:71, cat:"STRENGTH", label:"Jerk — Balance + Split", ejercicios:["Jerk Balance: 2x5 Barra / 2x3 Ligeros","Split Jerk: 3x60% / 3x70% / 2x75% / 2x75% / 2x80%"], tags:["jerk","split jerk","fuerza","hombros"] },
 { id:72, cat:"WOD", label:"20 Min EMOM — Row + Burpees + Snatch + Chest to Bar", ejercicios:["20 MIN EMOM:","1º 24-20/20-16 Cal Row","2º Burpees Lat Row + Snatch","3º 25-20 Chest to Bar","4º-5º Rest"], tags:["row","snatch","c2bar","burpees","emom","wod","chest to bar","ctb"], fmt:"EMOM", tiempo:"20 min" },
 { id:73, cat:"WOD", label:"4 Rondas — Bike + Shoulder to Overhead + Box Jump", ejercicios:["4 RONDAS:","15/12 Cal Assault Bike","21 Shoulder to Overhead 2DB","21 Box Jump Over","Rest 1 min"], tags:["bike","shoulder to oh","box jump","wod","stoh","shoulder to overhead","s2oh","assault bike","assault","ass","air bike"], fmt:"RONDAS", tiempo:"4 rondas" },
@@ -186,9 +186,9 @@ const WORKOUTS = [
 { id:76, cat:"STRENGTH", label:"Front Squat Pausa 2 sg", ejercicios:["3x60% / 2x3x70% / 2x2x75%","Pausa 2 segundos en el fondo"], tags:["front squat","squat","fuerza","piernas"] },
 
 // ─── ENTRENAMIENTO 39 ────────────────────────────────
-{ id:77, cat:"WARMUP", label:"Warm Up ABD — L Sit + HS Hold", ejercicios:["3 RONDAS:","20 SG L Sit","10 Parabrisas Colgado","10 LU Raise","30 SG HS Hold","10 Lumb Tronco GHD"], tags:["warmup","core","l sit","hs hold"], fmt:"WARM UP" },
+{ id:77, cat:"WARMUP", label:"Warm Up Abdomen — L Sit + Handstand Hold", ejercicios:["3 RONDAS:","20 SG L Sit","10 Parabrisas Colgado","10 LU Raise","30 SG Handstand Hold","10 Lumb Tronco GHD"], tags:["warmup","core","l sit","hs hold","handstand hold"], fmt:"WARM UP" },
 { id:78, cat:"WARMUP", label:"Warm Up — 20 Min EMOM Bike/Assault Bike/Burpees Progresivo", ejercicios:["20 MIN EMOM:","15-17-19-21/12-14-16-18 Cal Bike","13-12-11-10 Cal Assault Bike Run","12-15-18-21 Burpees Over Bar"], tags:["warmup","bike","burpees","emom","assault bike","assault","ass","air bike"], fmt:"EMOM", tiempo:"20 min" },
-{ id:79, cat:"STRENGTH", label:"Shoulder Complex — SP + PP + PJ", ejercicios:["2x(3 SP + 3 PP + 3 PJ) x70% SP","2x(1 SP + 2 PP + 3 PJ) x85% SP","3x(1 PP + 2 PJ) x75/80/80% PP"], tags:["shoulder press","push press","push jerk","hombros","fuerza"] },
+{ id:79, cat:"STRENGTH", label:"Shoulder Complex — Shoulder Press + Push Press + Push Jerk", ejercicios:["2x(3 Shoulder Press + 3 Push Press + 3 Push Jerk) x70% Shoulder Press","2x(1 Shoulder Press + 2 Push Press + 3 Push Jerk) x85% Shoulder Press","3x(1 Push Press + 2 Push Jerk) x75/80/80% Push Press"], tags:["shoulder press","push press","push jerk","hombros","fuerza","pp","pj","sp"] },
 { id:80, cat:"STRENGTH", label:"Squat Clean Tacos Altos", ejercicios:["4x50% / 3x60% / 3x70% / 2x75% / 2x2x80%"], tags:["squat clean","clean","técnica","tacos"] },
 { id:81, cat:"WOD", label:"5 Rondas — Double Under + Ring Muscle Up + Thruster", ejercicios:["5 RONDAS:","40 Double Under","4 Ring Muscle Up","8 Thruster 60-50/42-35 kg","4 Ring Muscle Up","Elite: 60/42 — Master/RX: 50/35"], tags:["du","ring mu","thruster","wod","double under","ring muscle up","rmu"], fmt:"RONDAS", tiempo:"5 rondas" },
 { id:82, cat:"WOD", label:"16 Min EMOM — Row + Handstand Push Up + Sled", ejercicios:["16 MIN EMOM:","1º 24-20/20-16 Cal Row","2º 15-9 Strict Handstand Push Up","3º 20m Sled Push 80-60/60-40 kg"], tags:["row","hspu","sled","emom","wod","handstand push up"], fmt:"EMOM", tiempo:"16 min" },
@@ -226,7 +226,7 @@ const WORKOUTS = [
 { id:94, cat:"STRENGTH", label:"Fortalecimiento — Búlgara + Hip Thrust", ejercicios:["3 RONDAS:","8-8 Sentadilla Búlgara DB","8 Hip Thrust"], tags:["bulgara","hip thrust","fuerza","piernas"] },
 
 // ─── ENTRENAMIENTO 52 ──────────────────────────────
-{ id:95, cat:"WARMUP", label:"Warm Up — Hombro ATY + Handstand Push Up", ejercicios:["3 RONDAS:","10 Gomas AT-Y","10 Rotadores Ext","10 Pallof Press","Strict Handstand Push Up"], tags:["warmup","hombros","hspu","handstand push up"], fmt:"WARM UP" },
+{ id:95, cat:"WARMUP", label:"Warm Up", ejercicios:["3 RONDAS:","10 Gomas AT-Y","10 Rotadores Ext","10 Pallof Press","Strict Handstand Push Up"], tags:["warmup","hombros","hspu","handstand push up"], fmt:"WARM UP" },
 
 // ─── ENTRENAMIENTO 53 ────────────────────────────────
 { id:96, cat:"STRENGTH", label:"Jerk Press Trasero + Drop Jerk", ejercicios:["Jerk Press Trasero desde la frente","Series al %"], tags:["jerk","hombros","fuerza"] },
@@ -267,7 +267,7 @@ const WORKOUTS = [
 { id:109, cat:"WOD", label:"WOD — Toes to Bar + Handstand Push Up + Cardio", ejercicios:["Toes to Bar + Handstand Push Up + Cardio combinados"], tags:["t2bar","hspu","wod","toes to bar","ttb","handstand push up"] },
 
 // ─── ENTRENAMIENTO 74 ────────────────────────────
-{ id:110, cat:"STRENGTH", label:"Jerk: 1 PP + 2 PJ", ejercicios:["1 Push Press + 2 Push Jerk:","75% / 80% / 85% del PP"], tags:["jerk","push press","push jerk","fuerza","hombros"] },
+{ id:110, cat:"STRENGTH", label:"Jerk: 1 Push Press + 2 Push Jerk", ejercicios:["1 Push Press + 2 Push Jerk:","75% / 80% / 85% del Push Press"], tags:["jerk","push press","push jerk","fuerza","hombros","pp","pj"] },
 { id:111, cat:"STRENGTH", label:"Deadlift", ejercicios:["5x50% / 5x60% / 4x70% / 3x75%"], tags:["deadlift","peso muerto","fuerza"] },
 
 // ─── ENTRENAMIENTO 75 ───────────────────────────────
@@ -280,7 +280,7 @@ const WORKOUTS = [
 { id:114, cat:"STRENGTH", label:"Full Snatch + Hang Snatch", ejercicios:["Full Snatch + Hang Snatch:","2+2x40% / 2+2x50% / 2+2x60%","1+2x65% / 1+2x70%","1-1x75% / 1-1x80%"], tags:["snatch","full snatch","hang snatch","técnica"] },
 
 // ─── ENTRENAMIENTO 84 ──────────────────────────────
-{ id:115, cat:"STRENGTH", label:"Jerk: Push Press + Split Jerk", ejercicios:["Push Press + Split Jerk:","3x1x50% / 3x1x60% / 3x1x70% del PP","Split Jerk: 3x70% / 3x75%"], tags:["jerk","push press","split jerk","fuerza","hombros"] },
+{ id:115, cat:"STRENGTH", label:"Jerk: Push Press + Split Jerk", ejercicios:["Push Press + Split Jerk:","3x1x50% / 3x1x60% / 3x1x70% del Push Press","Split Jerk: 3x70% / 3x75%"], tags:["jerk","push press","split jerk","fuerza","hombros","pp","sj"] },
 
 // ─── ENTRENAMIENTO 85 ───────────────────────────────
 { id:116, cat:"WOD", label:"10 Min EMOM — KB + Handstand Push Up + Bike", ejercicios:["10 MIN EMOM:","1º 10 KB + Max Handstand Push Up Face","2º 12/10 Cal Bike"], tags:["hspu","bike","wod","emom","handstand push up"], fmt:"EMOM", tiempo:"10 min" },
@@ -289,7 +289,7 @@ const WORKOUTS = [
 { id:117, cat:"STRENGTH", label:"Squat Clean 12 Min EMOM", ejercicios:["12 MIN EMOM (1º 2 Squat Clean | 2º Rest):","70% / 75% / 75% / 80% / 80% / 80%"], tags:["squat clean","clean","emom","técnica","sc"], fmt:"EMOM", tiempo:"12 min" },
 
 // ─── ENTRENAMIENTO 89 ────────────────────────────
-{ id:118, cat:"STRENGTH", label:"Push Jerk + Split Jerk", ejercicios:["Push Jerk + Split Jerk:","2+1x50% / 2+1x60% / 2+1x70% del PJ","Series al %"], tags:["jerk","push jerk","split jerk","fuerza","hombros"] },
+{ id:118, cat:"STRENGTH", label:"Push Jerk + Split Jerk", ejercicios:["Push Jerk + Split Jerk:","2+1x50% / 2+1x60% / 2+1x70% del Push Jerk","Series al %"], tags:["jerk","push jerk","split jerk","fuerza","hombros","pj","sj"] },
 
 // ─── ENTRENAMIENTO 91 ───────────────────────────────
 { id:119, cat:"STRENGTH", label:"Clean & Jerk Complex", ejercicios:["Power Clean + Jerk + Squat Clean + Jerk:","1+1+1+1x50% / 1+1+1+1x60% / 1+1+1+1x70%","Series al %"], tags:["clean","jerk","clean and jerk","técnica","squat clean","sc","power clean","pc"] },
@@ -312,7 +312,7 @@ const WORKOUTS = [
 { id:126, cat:"STRENGTH", label:"Power Snatch Tacos Altos", ejercicios:["4x40% / 4x50% / 3x60% / 2x70% / 2x2x75% / 2x2x80%"], tags:["snatch","power snatch","técnica","tacos"] },
 
 // ─── ENTRENAMIENTO 113 ───────────────────────────
-{ id:127, cat:"STRENGTH", label:"Shoulder: Push Press + Push Jerk", ejercicios:["2 PP + 3 PJ x50/60/70% PP","1 PP + 2 PJ x75%"], tags:["push press","push jerk","hombros","fuerza"] },
+{ id:127, cat:"STRENGTH", label:"Shoulder: Push Press + Push Jerk", ejercicios:["2 Push Press + 3 Push Jerk x50/60/70% Push Press","1 Push Press + 2 Push Jerk x75%"], tags:["push press","push jerk","hombros","fuerza","pp","pj"] },
 { id:128, cat:"WOD", label:"WOD — Ring Muscle Up + Cardio", ejercicios:["Ring Muscle Up combinado con cardio"], tags:["ring mu","wod","ring muscle up","rmu"] },
 
 // ─── ENTRENAMIENTO 121 ───────────────────────────────
@@ -437,7 +437,7 @@ const WORKOUTS = [
 { id:173, cat:"STRENGTH", label:"Squat Clean 16 Min EMOM", ejercicios:["16 MIN EMOM (1º Squat Clean | 2º Rest):","3x40% / 3x50% / 3x60%","2x70% / 2x75% / 2x75%","1x80% / 1x80%"], tags:["squat clean","clean","emom","técnica","sc"], fmt:"EMOM", tiempo:"16 min" },
 
 // ─── ENTRENAMIENTO 175 ───────────────────────────
-{ id:174, cat:"WARMUP", label:"Warm Up ABD — Hollow + V Lat", ejercicios:["3 RONDAS:","30 Hollow Rock","20 SG Hollow Hold","15-15 V Lat"], tags:["warmup","hollow","core"], fmt:"WARM UP" },
+{ id:174, cat:"WARMUP", label:"Warm Up Abdomen — Hollow + V Lat", ejercicios:["3 RONDAS:","30 Hollow Rock","20 SG Hollow Hold","15-15 V Lat"], tags:["warmup","hollow","core"], fmt:"WARM UP" },
 
 // ─── ENTRENAMIENTO 178 ────────────────────────────────
 { id:175, cat:"WARMUP", label:"Warm Up — Row + GHD Progresivo", ejercicios:["10-15-20-25 Cal Row","20-30-40-50 Row Jump","20-30-40-50 GHD"], tags:["warmup","row","ghd"], fmt:"WARM UP" },
@@ -446,10 +446,10 @@ const WORKOUTS = [
 { id:176, cat:"STRENGTH", label:"Snatch: Power + OH + Full", ejercicios:["Power + OH + Full Snatch:","2-1-1x40% / 2-1-1x50%","Series al %"], tags:["snatch","power snatch","full snatch","técnica"] },
 
 // ─── ENTRENAMIENTO 180 ──────────────────────────────
-{ id:177, cat:"WOD", label:"EMOM 90 SG — Toes to Bar + Burpees + Squat Clean", ejercicios:["EMOM 90 SG:","12-8 Toes to Bar","6 Burpees FOB","2 Squat Clean 70-80%"], tags:["t2bar","burpees","squat clean","clean","emom","wod","toes to bar","ttb"], fmt:"EMOM" },
+{ id:177, cat:"WOD", label:"EMOM 90 SG — Toes to Bar + Burpees + Squat Clean", ejercicios:["EMOM 90 SG:","12-8 Toes to Bar","6 Burpees Facing Over Bar","2 Squat Clean 70-80%"], tags:["t2bar","burpees","squat clean","clean","emom","wod","toes to bar","ttb","facing over bar","fob"], fmt:"EMOM" },
 
 // ─── ENTRENAMIENTO 181 ────────────────────────────
-{ id:178, cat:"WARMUP", label:"Warm Up — Gomas Espalda 3 Rondas", ejercicios:["3 RONDAS:","15 Rep Gomas Espalda ATY","Gomas Pecho ATY","Gomas Hombro"], tags:["warmup","gomas","hombros"], fmt:"RONDAS", tiempo:"3 rondas" },
+{ id:178, cat:"WARMUP", label:"Warm Up — Gomas Espalda 3 Rondas", ejercicios:["3 RONDAS:","15 Rep ATY Gomas Espalda","ATY Gomas Pecho","Gomas Hombro"], tags:["warmup","gomas","hombros"], fmt:"RONDAS", tiempo:"3 rondas" },
 
 // ─── ENTRENAMIENTO 183 ────────────────────────────────
 { id:179, cat:"WARMUP", label:"Warm Up — 12 Min EMOM Assault Bike + Burpees", ejercicios:["12 MIN EMOM:","1º 10-14-18-22 Cal Assault Bike","2º 10 Burpees Over Bar"], tags:["warmup","bike","burpees","assault bike","assault","ass","air bike"], fmt:"EMOM", tiempo:"12 min" },
@@ -458,7 +458,7 @@ const WORKOUTS = [
 { id:180, cat:"STRENGTH", label:"Full Snatch 14 Min EMOM", ejercicios:["14 MIN EMOM (1º Front Squat | 2º Rest):","4x40% / 4x50% / 4x60%","3x70% / 3x70%","2x75% / 2x75%"], tags:["snatch","full snatch","emom","técnica","front squat","fs"], fmt:"EMOM", tiempo:"14 min" },
 
 // ─── ENTRENAMIENTO 185 — Jerk ─────────────────────────────────────────────
-{ id:181, cat:"STRENGTH", label:"Jerk: PP + PJ + SJ Complex", ejercicios:["1 PP + 2 PJ + 1 SJ x40/50/60% del PP","1 PJ + 2 SJ x65/70/75%","2 SJ x80/80%"], tags:["jerk","push press","push jerk","split jerk","fuerza","hombros"] },
+{ id:181, cat:"STRENGTH", label:"Jerk: Push Press + Push Jerk + Split Jerk Complex", ejercicios:["1 Push Press + 2 Push Jerk + 1 Split Jerk x40/50/60% del Push Press","1 Push Jerk + 2 Split Jerk x65/70/75%","2 Split Jerk x80/80%"], tags:["jerk","push press","push jerk","split jerk","fuerza","hombros","pp","pj","sj"] },
 
 // ─── ENTRENAMIENTO 189 ──────────────────────────────
 { id:182, cat:"WOD", label:"20 Min EMOM — Cal Progresivas + Double Under", ejercicios:["20 MIN EMOM 2 MIN:","1º Cal progresivas + Max Double Under","2º Rest"], tags:["du","wod","emom","double under"], fmt:"EMOM", tiempo:"20 min" },
@@ -499,7 +499,7 @@ const WORKOUTS = [
 { id:195, cat:"WOD", label:"12 Min EMOM — Bike + Handstand Walk", ejercicios:["12 MIN EMOM:","1º 18-15 Cal Assault Bike","2º 30-15m Handstand Walk","3º Rest","Opción 4º Toes to Bar"], tags:["bike","hs walk","t2bar","emom","wod","toes to bar","ttb","hsw","handstand walk","assault bike","assault","ass","air bike"], fmt:"EMOM", tiempo:"12 min" },
 
 // ─── ENTRENAMIENTO 226 ─────────────────────────────
-{ id:196, cat:"STRENGTH", label:"Shoulder: PP + PJ + SJ", ejercicios:["2 PP + 1 PJ x50/60/70% del PP","2 PJ + 1 SJ x65/70/75% del PJ"], tags:["push press","push jerk","split jerk","hombros","fuerza"] },
+{ id:196, cat:"STRENGTH", label:"Shoulder: Push Press + Push Jerk + Split Jerk", ejercicios:["2 Push Press + 1 Push Jerk x50/60/70% del Push Press","2 Push Jerk + 1 Split Jerk x65/70/75% del Push Jerk"], tags:["push press","push jerk","split jerk","hombros","fuerza","pp","pj","sj"] },
 
 // ─── ENTRENAMIENTO 228 ──────────────────────────────
 { id:197, cat:"STRENGTH", label:"Power Snatch", ejercicios:["3x40% / 3x50% / 3x60% / 2x70% / 2x75% / 2x80%"], tags:["snatch","power snatch","técnica"] },
@@ -522,7 +522,7 @@ const WORKOUTS = [
 { id:204, cat:"STRENGTH", label:"Fortalecimiento — Wall Handstand Push Up + Strict Ring Muscle Up", ejercicios:["4 RONDAS:","10 Wall Handstand Push Up Déficit","5-1 Strict Ring Muscle Up"], tags:["hspu","ring mu","fuerza","gimnasia","handstand push up","ring muscle up","rmu"] },
 
 // ─── ENTRENAMIENTO 238 ───────────────────────────────
-{ id:205, cat:"STRENGTH", label:"Press Complex: SP + PP + PJ", ejercicios:["2 SP + 2 PP + PJerk:","60% / 70% / 75% / 80% del SP"], tags:["shoulder press","push press","push jerk","hombros","fuerza"] },
+{ id:205, cat:"STRENGTH", label:"Press Complex: Shoulder Press + Push Press + Push Jerk", ejercicios:["2 Shoulder Press + 2 Push Press + Push Jerk:","60% / 70% / 75% / 80% del Shoulder Press"], tags:["shoulder press","push press","push jerk","hombros","fuerza","pp","pj","sp"] },
 
 // ─── ENTRENAMIENTO 240 ──────────────────────────────
 { id:206, cat:"WOD", label:"WOD — Thruster + Toes to Bar Escalera", ejercicios:["12 Thruster 50-42/35-30 kg","12-24-36 Toes to Bar","REST 3 MIN + más rondas"], tags:["thruster","t2bar","wod","toes to bar","ttb"] },
@@ -616,7 +616,7 @@ const WORKOUTS = [
 { id:240, cat:"STRENGTH", label:"10 Min EMOM — Strict Handstand Push Up", ejercicios:["10 MIN EMOM:","1º Strict Handstand Push Up (15-9 Rep)","2º ejercicios complementarios"], tags:["hspu","strict hspu","fuerza","handstand push up"], fmt:"EMOM", tiempo:"10 min" },
 
 // ─── ENTRENAMIENTO 285 ──────────────────────────────
-{ id:241, cat:"WARMUP", label:"Warm Up — HS Hold 3-2 Min", ejercicios:["3 MIN HS Hold","2 MIN HS Hold"], tags:["warmup","hs hold","gimnasia"], fmt:"WARM UP" },
+{ id:241, cat:"WARMUP", label:"Warm Up — Handstand Hold 3-2 Min", ejercicios:["3 MIN Handstand Hold","2 MIN Handstand Hold"], tags:["warmup","hs hold","gimnasia","handstand hold"], fmt:"WARM UP" },
 { id:242, cat:"STRENGTH", label:"Full Snatch Series + EMOM", ejercicios:["3 EMOM 5 min + 5 MIN EMOM 1 min","Series al %"], tags:["snatch","full snatch","emom","técnica"], fmt:"EMOM", tiempo:"5 min" },
 
 // ─── ENTRENAMIENTO 286 ────────────────────────────
@@ -637,7 +637,7 @@ const WORKOUTS = [
 { id:249, cat:"WARMUP", label:"Warm Up — Handstand Walk Piruetas + Wall Ball", ejercicios:["3 RONDAS:","9m Handstand Walk (cada 3m 1 pirueta)","6 Heavy Wall Ball","+ más"], tags:["warmup","hs walk","wall ball","wb","hsw","handstand walk"], fmt:"WARM UP" },
 
 // ─── ENTRENAMIENTO 293 ───────────────────────────────
-{ id:250, cat:"STRENGTH", label:"Shoulder: SP + PP + PJ", ejercicios:["2 SP + 2 PP + 1 PJ:","70% / 75% / 80% del SP","+ series al %"], tags:["shoulder press","push press","push jerk","hombros","fuerza"] },
+{ id:250, cat:"STRENGTH", label:"Shoulder: Shoulder Press + Push Press + Push Jerk", ejercicios:["2 Shoulder Press + 2 Push Press + 1 Push Jerk:","70% / 75% / 80% del Shoulder Press","+ series al %"], tags:["shoulder press","push press","push jerk","hombros","fuerza","pp","pj","sp"] },
 
 // ─── ENTRENAMIENTO 294 ──────────────────────────────
 { id:251, cat:"WOD", label:"18 Min EMOM — Double Under Crossover + Squat Clean + Rest", ejercicios:["18 MIN EMOM:","1º 20 Double Under Crossover","2º 4 Squat Clean (subiendo)","3º Rest"], tags:["du","squat clean","clean","emom","wod","double under"], fmt:"EMOM", tiempo:"18 min" },
@@ -717,7 +717,7 @@ const WORKOUTS = [
 { id:279, cat:"WOD", label:"EMOM — Strict Pull Up + Cluster Subiendo", ejercicios:["6 MIN EMOM:","1º 9-5 Strict Pull Up","2º 3 Cluster (subiendo)"], tags:["pull up","cluster","clean","emom","wod"], fmt:"EMOM", tiempo:"6 min" },
 
 // ─── ENTRENAMIENTO 324 ───────────────────────────────
-{ id:280, cat:"STRENGTH", label:"Shoulder: SP + PP + SJ Complex", ejercicios:["SP + PP + SJ:","3+2+1x60% / 3+2+1x70% del SP","+ series al %"], tags:["shoulder press","push press","split jerk","hombros","fuerza"] },
+{ id:280, cat:"STRENGTH", label:"Shoulder: Shoulder Press + Push Press + Split Jerk Complex", ejercicios:["Shoulder Press + Push Press + Split Jerk:","3+2+1x60% / 3+2+1x70% del Shoulder Press","+ series al %"], tags:["shoulder press","push press","split jerk","hombros","fuerza","pp","sj","sp"] },
 
 // ─── ENTRENAMIENTO 325 ──────────────────────────────
 { id:281, cat:"STRENGTH", label:"Snatch Técnica — Tall + Balance", ejercicios:["Tall Snatch + Snatch Balance:","3+3x Barra / 3+3x30% / 3+3x35-40%"], tags:["snatch","snatch balance","técnica"] },
@@ -736,11 +736,11 @@ const WORKOUTS = [
 { id:286, cat:"WOD", label:"WOD — Hang Clean & Jerk 2DB Escalera + Burpees", ejercicios:["De 1 a 10: Hang Clean & Jerk 2DB 22/15 kg","De 1 a 10: Burpees"], tags:["clean","jerk","burpees","wod","clean & jerk","clean and jerk","c&j"] },
 
 // ─── ENTRENAMIENTO 331 ─────────────────────────────
-{ id:287, cat:"STRENGTH", label:"Jerk: PJ + SJ Complex", ejercicios:["2 PJ + 1 SJ: 50%/60%/70% del PJ","+ series al %"], tags:["jerk","push jerk","split jerk","fuerza","hombros"] },
+{ id:287, cat:"STRENGTH", label:"Jerk: Push Jerk + Split Jerk Complex", ejercicios:["2 Push Jerk + 1 Split Jerk: 50%/60%/70% del Push Jerk","+ series al %"], tags:["jerk","push jerk","split jerk","fuerza","hombros","pj","sj"] },
 
 // ─── ENTRENAMIENTO 333 ──────────────────────────────
 { id:288, cat:"STRENGTH", label:"Back Squat — 2x5x80% + 2x4x85%", ejercicios:["2x5x80%","2x4x85%"], tags:["back squat","squat","fuerza","piernas"] },
-{ id:289, cat:"WOD", label:"TC 15 Min — 3 Rondas Escalera", ejercicios:["TC 15 MIN:","3 RONDAS: 9-9-9 / 12-12-12 / 18-18-18 ejercicios"], tags:["wod","for time"], fmt:"RONDAS", tiempo:"3 rondas" },
+{ id:289, cat:"WOD", label:"Time Cap 15 Min — 3 Rondas Escalera", ejercicios:["Time Cap 15 MIN:","3 RONDAS: 9-9-9 / 12-12-12 / 18-18-18 ejercicios"], tags:["wod","for time"], fmt:"RONDAS", tiempo:"3 rondas" },
 
 // ─── ENTRENAMIENTO 334 ───────────────────────────────
 { id:290, cat:"STRENGTH", label:"Power Clean: Power Clean + Hang Power Clean Complex", ejercicios:["1 Power Clean + 2 Hang Power Clean: 40%/50%/60%","1 Power Clean + 1 Hang Power Clean: 70%/75%/80%"], tags:["clean","power clean","hang power clean","técnica","hpc","pc"] },
@@ -752,7 +752,7 @@ const WORKOUTS = [
 { id:292, cat:"WOD", label:"WOD — GHD + Power Snatch + Burpees", ejercicios:["25 GHD","2 Power Snatch 35/25 kg","25 Burpees Face Over the Bar"], tags:["ghd","snatch","power snatch","burpees","wod"] },
 
 // ─── ENTRENAMIENTO 337 ───────────────────────────────
-{ id:293, cat:"WARMUP", label:"Warm Up — Plancha + HS Hold + Sit Up", ejercicios:["3 RONDAS:","60 SG Plancha","45 SG HS Hold","30 Sit Up"], tags:["warmup","plancha","hs hold","sit up"], fmt:"WARM UP" },
+{ id:293, cat:"WARMUP", label:"Warm Up — Plancha + Handstand Hold + Sit Up", ejercicios:["3 RONDAS:","60 SG Plancha","45 SG Handstand Hold","30 Sit Up"], tags:["warmup","plancha","hs hold","sit up","handstand hold"], fmt:"WARM UP" },
 
 // ─── ENTRENAMIENTO 338 ──────────────────────────────
 { id:294, cat:"STRENGTH", label:"Power Snatch 12 Min EMOM", ejercicios:["12 MIN EMOM 3 MIN:","1º 3x50% / 2x60% / 1x70%","2º 3x60% / 2x70% / 1x75%","+ series al %"], tags:["snatch","power snatch","emom","técnica"], fmt:"EMOM", tiempo:"12 min" },
@@ -776,7 +776,7 @@ const WORKOUTS = [
 // Warm Ups adicionales
 { id:301, cat:"WARMUP", label:"Warm Up — 3 Rondas Run/Bike/Ski", ejercicios:["1 min Assault Bike + 1 min Row + 1 min Ski","100-200-300-400m Run"], tags:["warmup","bike","row","ski","run","assault bike","assault","ass","air bike"], fmt:"RONDAS", tiempo:"3 rondas" },
 { id:302, cat:"WARMUP", label:"Warm Up — 5 Rondas GHD + Box Jump", ejercicios:["5 RONDAS:","15-20 GHD","5 High Box Jump"], tags:["warmup","ghd","box jump"], fmt:"RONDAS", tiempo:"5 rondas" },
-{ id:303, cat:"WARMUP", label:"Warm Up — 3 Rondas Hollow + HS Hold", ejercicios:["3 RONDAS:","20 Hollow Rock","20 SG Hollow Hold","30-60 SG HS Hold"], tags:["warmup","hollow","hs hold","core"], fmt:"RONDAS", tiempo:"3 rondas" },
+{ id:303, cat:"WARMUP", label:"Warm Up — 3 Rondas Hollow + Handstand Hold", ejercicios:["3 RONDAS:","20 Hollow Rock","20 SG Hollow Hold","30-60 SG Handstand Hold"], tags:["warmup","hollow","hs hold","core","handstand hold"], fmt:"RONDAS", tiempo:"3 rondas" },
 { id:304, cat:"WARMUP", label:"Warm Up — 3 Rondas Cossak + Core", ejercicios:["3 RONDAS:","20 Cossak Squat","1 min Plank","30-30 Plancha Lateral"], tags:["warmup","core","movilidad"], fmt:"RONDAS", tiempo:"3 rondas" },
 { id:305, cat:"WARMUP", label:"Warm Up — EMOM Bike + Burpees Progresivo", ejercicios:["20 MIN EMOM:","1º Cal Bike progresivas","2º Burpees Over Bar progresivos"], tags:["warmup","bike","burpees","emom"], fmt:"EMOM", tiempo:"20 min" },
 { id:306, cat:"WARMUP", label:"Warm Up — 3 Rondas Row + OH Squat + Burpees", ejercicios:["3 RONDAS:","200m Row","10 OH Squat Barra","5-9 Burpees"], tags:["warmup","row","oh squat","burpees"], fmt:"RONDAS", tiempo:"3 rondas" },
@@ -786,9 +786,9 @@ const WORKOUTS = [
 { id:310, cat:"WARMUP", label:"Warm Up — Cash In/Out Row + Rondas", ejercicios:["60/50 Cal Row","3 RONDAS: 100m Run + ejercicios"], tags:["warmup","row","run"], fmt:"WARM UP" },
 { id:311, cat:"WARMUP", label:"Warm Up — 3 Rondas Crossover + Lunge + Pull Up", ejercicios:["3 RONDAS:","50 Crossover","21m Lunge","10 Strict Pull Up","15 Strict Ring Dips"], tags:["warmup","du","lunge","pull up","rings"], fmt:"RONDAS", tiempo:"3 rondas" },
 { id:312, cat:"WARMUP", label:"Warm Up — 5 Rondas Run + Bike + Assault Bike", ejercicios:["5 RONDAS:","200m Run","10 Cal Bike","10 Cal Assault Bike"], tags:["warmup","run","bike","assault bike","assault","ass","air bike"], fmt:"RONDAS", tiempo:"5 rondas" },
-{ id:313, cat:"WARMUP", label:"Warm Up — Gomas ATY Pecho + Hombro + Espalda", ejercicios:["3 RONDAS:","15 Gomas Espalda ATY","15 Gomas Pecho","15 Gomas Hombro"], tags:["warmup","gomas","hombros"], fmt:"WARM UP" },
+{ id:313, cat:"WARMUP", label:"Warm Up — ATY Gomas Pecho + Hombro + Espalda", ejercicios:["3 RONDAS:","15 ATY Gomas Espalda","15 Gomas Pecho","15 Gomas Hombro"], tags:["warmup","gomas","hombros"], fmt:"WARM UP" },
 { id:314, cat:"WARMUP", label:"Warm Up — 12 Min EMOM Run + Box Jump", ejercicios:["12 MIN EMOM:","1º 7 Shuttle Run","2º 12 Burpees Over Bar","3º Box Jump"], tags:["warmup","shuttle run","burpees","box jump"], fmt:"EMOM", tiempo:"12 min" },
-{ id:315, cat:"WARMUP", label:"Warm Up — 3 Rondas Handstand Walk + Double Under", ejercicios:["3 RONDAS:","1 MIN HS Hold","40 Crossover","5m Handstand Walk"], tags:["warmup","hs hold","hs walk","du","hsw","handstand walk","double under"], fmt:"RONDAS", tiempo:"3 rondas" },
+{ id:315, cat:"WARMUP", label:"Warm Up — 3 Rondas Handstand Walk + Double Under", ejercicios:["3 RONDAS:","1 MIN Handstand Hold","40 Crossover","5m Handstand Walk"], tags:["warmup","hs hold","hs walk","du","hsw","handstand walk","double under","handstand hold"], fmt:"RONDAS", tiempo:"3 rondas" },
 { id:316, cat:"WARMUP", label:"Warm Up — 3 Rondas Ski + Toes to Bar + Handstand Push Up", ejercicios:["3 RONDAS:","12/10 Cal Ski","10 Strict Toes to Bar","8-5 Strict Handstand Push Up"], tags:["warmup","ski","t2bar","hspu","toes to bar","ttb","handstand push up"], fmt:"RONDAS", tiempo:"3 rondas" },
 { id:317, cat:"WARMUP", label:"Warm Up — 2 km Row + Rondas Ejercicios", ejercicios:["2 km Row Progresivo","+ Rondas con ejercicios de fuerza"], tags:["warmup","row"], fmt:"WARM UP" },
 { id:318, cat:"WARMUP", label:"Warm Up — 5 Rondas Bike + Row + Ring", ejercicios:["5 RONDAS:","15-20-25-30-35 Cal Bike","200m Run","10 Row Ring","10 Push Up Ring"], tags:["warmup","bike","run","rings"], fmt:"RONDAS", tiempo:"5 rondas" },
@@ -859,7 +859,7 @@ const WORKOUTS = [
 { id:377, cat:"WOD", label:"WOD — 5 Rondas Strict Handstand Push Up + Clean & Jerk Pesado Elite", ejercicios:["5 RONDAS:","12/8 Strict Handstand Push Up","6 Clean & Jerk 100/70 kg ELITE","Rest entre rondas"], tags:["hspu","clean","jerk","wod","clean & jerk","clean and jerk","c&j","handstand push up"], fmt:"RONDAS", tiempo:"5 rondas" },
 { id:378, cat:"WOD", label:"WOD Open 24.2 + Bike + Wall Ball", ejercicios:["Open 24.2","6 RONDAS: 10/8 Cal Assault Bike + 15 Heavy Wall Ball","FOR TIME: 21 ejercicios"], tags:["open","bike","wall ball","wod","wb","assault bike","assault","ass","air bike"], fmt:"FOR TIME" },
 { id:379, cat:"WOD", label:"WOD — OH + Wall Climb Escalera Inversa", ejercicios:["24-18-12-6 OH 50/42 kg","8-6-4-2 Wall Climb","REST 2 MIN entre bloques"], tags:["oh","wall climb","wod"] },
-{ id:380, cat:"WOD", label:"TC 15 Min — 3 Rondas Escalera Creciente", ejercicios:["TC 15 MIN:","3 RONDAS: 9-9-9 / 12-12-12 / 18-18-18 ejercicios"], tags:["wod","for time"], fmt:"RONDAS", tiempo:"3 rondas" },
+{ id:380, cat:"WOD", label:"Time Cap 15 Min — 3 Rondas Escalera Creciente", ejercicios:["Time Cap 15 MIN:","3 RONDAS: 9-9-9 / 12-12-12 / 18-18-18 ejercicios"], tags:["wod","for time"], fmt:"RONDAS", tiempo:"3 rondas" },
 { id:381, cat:"WOD", label:"WOD — Chest to Bar + Power Snatch Pesado", ejercicios:["30 Chest to Bar","5 Power Snatch 83 kg","+ más ejercicios"], tags:["c2bar","snatch","power snatch","wod","chest to bar","ctb"] },
 { id:382, cat:"WOD", label:"WOD — Strict Handstand Push Up + Clean & Jerk Alt", ejercicios:["3R 1:30 ON / 1:30 OFF:","20-15 Chest to Bar","30H Double Under","Max Clean & Jerk 80/55 kg"], tags:["c2bar","du","clean","jerk","wod","chest to bar","ctb","handstand push up","hspu","double under"], fmt:"INTERVALOS" },
 { id:383, cat:"WOD", label:"AMRAP 12 Min — Bike + Rampas + Ski", ejercicios:["AMRAP 12 MIN:","15/12 Cal Bike","1 Rampa Handstand Walk","15/12 Cal Ski","1 Rampa"], tags:["bike","ski","hs walk","amrap","wod","hsw","handstand walk"], fmt:"AMRAP", tiempo:"12 min" },
@@ -873,7 +873,7 @@ const WORKOUTS = [
 { id:391, cat:"WOD", label:"WOD — Handstand Push Up + Wall Climb + Bar Muscle Up 3 Rondas", ejercicios:["3 RONDAS:","8-5 Face Handstand Push Up + 3 Wall Climb + 8-5 Face Handstand Push Up","5-9-12-15-18 Bar Muscle Up"], tags:["hspu","wall climb","bar mu","gimnasia","wod","wc","handstand push up","bar muscle up","bmu","muscle up","mu"], fmt:"RONDAS", tiempo:"3 rondas" },
 { id:392, cat:"WOD", label:"WOD — Pistol + Full Snatch For Time", ejercicios:["10 Pistol (5-5) + 5 Full Snatch","Rest 1 min","Pesos: 50→80%"], tags:["pistol","snatch","full snatch","wod","for time"], fmt:"FOR TIME" },
 { id:393, cat:"WOD", label:"WOD — Sit Up + Shuttle + Toes to Bar + Ring Dips", ejercicios:["3 RONDAS:","20 Sit Up + 1-2-3 Shuttle Run","20 Toes to Bar + 20/15 Push Up","1-2-3 Shuttle Run + 15/10 Ring Dips"], tags:["sit up","shuttle run","t2bar","ring dips","wod","toes to bar","ttb"] },
-{ id:394, cat:"WOD", label:"EMOM 90 SG — Toes to Bar + Burpees + Squat Clean", ejercicios:["EMOM 90 SG:","12-8 Toes to Bar","6 Burpees FOB","2 Squat Clean 70-80%"], tags:["t2bar","burpees","squat clean","emom","wod","toes to bar","ttb"], fmt:"EMOM" },
+{ id:394, cat:"WOD", label:"EMOM 90 SG — Toes to Bar + Burpees + Squat Clean", ejercicios:["EMOM 90 SG:","12-8 Toes to Bar","6 Burpees Facing Over Bar","2 Squat Clean 70-80%"], tags:["t2bar","burpees","squat clean","emom","wod","toes to bar","ttb","facing over bar","fob"], fmt:"EMOM" },
 { id:395, cat:"WOD", label:"WOD — Ring Muscle Up + A Jump + Devil Press", ejercicios:["9-7-5 Ring Muscle Up","18-14-10 A Jump","9-7-5 Devil Press 2DB 22/17 kg"], tags:["ring mu","devil press","wod","gimnasia","ring muscle up","rmu"] },
 { id:396, cat:"WOD", label:"WOD — Handstand Walk + Thruster + OH Lunge", ejercicios:["Cash In/Out: 25m Handstand Walk","3 RONDAS: 10 Thruster 60-50 kg + 6 OH Lunge"], tags:["hs walk","thruster","oh lunge","wod","hsw","handstand walk"] },
 { id:397, cat:"WOD", label:"WOD — Double Under + Handstand Walk 5 Rondas", ejercicios:["5 RONDAS:","30 Heavy Double Under","2 Rampas Handstand Walk","20m Handstand Walk"], tags:["du","hs walk","gimnasia","wod","hsw","handstand walk","double under"], fmt:"RONDAS", tiempo:"5 rondas" },
@@ -885,7 +885,7 @@ const WORKOUTS = [
 { id:403, cat:"WOD", label:"16 Min EMOM — Bike + Toes to Bar + Rope", ejercicios:["16 MIN EMOM:","1º 24-20/18-16 Cal Bike (bajan)","2º 16-12 Toes to Bar (suben)","3º Max Rope","4º Rest"], tags:["bike","t2bar","rope","emom","wod","toes to bar","ttb"], fmt:"EMOM", tiempo:"16 min" },
 { id:404, cat:"WOD", label:"WOD — 6 Rondas Pistol + Power Snatch", ejercicios:["6 RONDAS:","12 Alt Pistol","6 Power Snatch 75-60/50-42 kg"], tags:["pistol","snatch","power snatch","wod"], fmt:"RONDAS", tiempo:"6 rondas" },
 { id:405, cat:"WOD", label:"WOD — 2 Rondas Gymnastics Complex Wall Climb+Toes to Bar+Bar Muscle Up", ejercicios:["Ronda 1: 6 Wall Climb + 20 Toes to Bar + 10 Bar Muscle Up","Ronda 2: 6 Wall Climb + 10 Toes to Bar + 5 Bar Muscle Up"], tags:["wall climb","t2bar","bar mu","gimnasia","wod","toes to bar","ttb","wc","bar muscle up","bmu","muscle up","mu"], fmt:"RONDAS", tiempo:"2 rondas" },
-{ id:406, cat:"WOD", label:"For Time — Shuttle + Bar Complex + Snatch", ejercicios:["Shuttle: 8x10m+6x20m+4x30m","8 Bar Complex (Toes to Bar+Chest to Bar+Bar Muscle Up) + 50 Double Under + 8 Bar Complex","TC 4 min: Snatch + 2 Hang Snatch"], tags:["shuttle run","t2bar","c2bar","bar mu","snatch","du","wod","toes to bar","ttb","chest to bar","ctb","double under","bar muscle up","bmu","muscle up","mu"], fmt:"FOR TIME" },
+{ id:406, cat:"WOD", label:"For Time — Shuttle + Bar Complex + Snatch", ejercicios:["Shuttle: 8x10m+6x20m+4x30m","8 Bar Complex (Toes to Bar+Chest to Bar+Bar Muscle Up) + 50 Double Under + 8 Bar Complex","Time Cap 4 min: Snatch + 2 Hang Snatch"], tags:["shuttle run","t2bar","c2bar","bar mu","snatch","du","wod","toes to bar","ttb","chest to bar","ctb","double under","bar muscle up","bmu","muscle up","mu"], fmt:"FOR TIME" },
 { id:407, cat:"WOD", label:"WOD — Handstand Push Up + Burpees Face 15-12-9", ejercicios:["15-12-9 Strict Handstand Push Up + 6-9-12 Handstand Push Up","21 Burpees Face Over The Bar"], tags:["hspu","strict hspu","burpees","wod","handstand push up"] },
 { id:408, cat:"WOD", label:"WOD — 5 Rondas Double Under + Ring Muscle Up + Thruster", ejercicios:["5 RONDAS:","40 Double Under","4 Ring Muscle Up","8 Thruster 60-50/42-35 kg","4 Ring Muscle Up"], tags:["du","ring mu","thruster","wod","double under","ring muscle up","rmu"], fmt:"RONDAS", tiempo:"5 rondas" },
 { id:409, cat:"WOD", label:"WOD — 9-7-5 Gymnastics + Devil Press", ejercicios:["9-7-5 Ring Muscle Up","18-14-10 A Jump","9-7-5 Devil Press 2DB 22/17 kg","Elite con chaleco"], tags:["ring mu","devil press","wod","ring muscle up","rmu"] },
@@ -932,7 +932,7 @@ const WORKOUTS = [
 
 { id:447, cat:"WARMUP", label:"Warm Up — Clean & Push Press", ejercicios:["3 RONDAS (General):","10 L-Sit-Ups con Disco","10 Side-to-Side con Disco","10 Ground-to-Overhead","10 Scap Pulls","Rondas (Específico):","3 Wall Walks","10\" Bar L-Sit","3 Power Clean + 3 Push Press"], tags:["warmup","clean","push press","l-sit","wall walk","scap pulls","movilidad"], fmt:"WARM UP" },
 { id:448, cat:"STRENGTH", label:"EMOM 2'30\" — Power Clean + Push Press", ejercicios:["EMOM cada 2'30\":","3-2-1-1-1 Power Clean + 3 Push Press","Desde 60%"], tags:["clean","power clean","push press","emom","strength"] },
-{ id:449, cat:"WOD", label:"5 RFT — Handstand Push Up + Clean & Jerk + Bar Muscle Up", ejercicios:["5 RFT (TC: 15'):","7 Handstand Push Up","5 Clean & Jerk 70/50 kg","3 Bar Muscle Up"], tags:["hspu","clean","jerk","clean and jerk","bar mu","wod","rft","handstand push up","bar muscle up","bmu","muscle up","mu"], fmt:"FOR TIME" },
+{ id:449, cat:"WOD", label:"5 RFT — Handstand Push Up + Clean & Jerk + Bar Muscle Up", ejercicios:["5 RFT (Time Cap: 15'):","7 Handstand Push Up","5 Clean & Jerk 70/50 kg","3 Bar Muscle Up"], tags:["hspu","clean","jerk","clean and jerk","bar mu","wod","rft","handstand push up","bar muscle up","bmu","muscle up","mu"], fmt:"FOR TIME" },
 
 // ─── IMAGEN 1 ─────────────────────────────────────────────────────────────────
 { id:450, cat:"WARMUP", label:"Warm Up — Back Squat", ejercicios:["3 RONDAS (General):","10 Deadbug","20 Hollow Rocks","10 Glute Bridge","20\" Hollow Hold","3 RONDAS (Específico):","10 Sumo Goodmorning","10 Cossack Squat","10 Back Squat"], tags:["warmup","back squat","squat","hollow","deadbug","movilidad"], fmt:"WARM UP" },
@@ -953,7 +953,7 @@ const WORKOUTS = [
 
 // ─── IMAGEN 6 ─────────────────────────────────────────────────────────────────
 { id:459, cat:"WARMUP", label:"Warm Up — WOD Equipos", ejercicios:["3 RONDAS (General):","20 Uves Alt","10+10 Uves Lat","10 Scap Pulls","3 RONDAS (Específico):","10 Cals","8 Farmer Reverse Lunges 2DB","6 Box Jump Overs"], tags:["warmup","scap pulls","farmer","lunge","box jump","equipos"], fmt:"WARM UP" },
-{ id:460, cat:"TEAMWOD", label:"For Time Equipos — Alt DB Snatch + Cardio + Gimnasia", ejercicios:["FOR TIME — EQUIPOS 4:","40 Alt DB Snatch — sincro 4","40 Cal Ass + 40 Cal Row — simultáneo","30 Alt DB Snatch — sincro 4","30 Burpees Facing BJO — sincro AB","30 Burpees Facing BJO — sincro CD","20 Alt DB Snatch — sincro 4","20 Pull-Ups — sincro AB","20 Pull-Ups — sincro CD","10 Alt DB Snatch — sincro 4","10 Step-Overs 2DB — sincro AB","10 Step-Overs 2DB — sincro CD"], tags:["db snatch","snatch","assault bike","row","burpees","pull up","step over","equipos","for time","wod","assault","ass","air bike"], fmt:"FOR TIME" },
+{ id:460, cat:"TEAMWOD", label:"For Time Equipos — Alt DB Snatch + Cardio + Gimnasia", ejercicios:["FOR TIME — EQUIPOS 4:","40 Alt DB Snatch — sincro 4","40 Cal Ass + 40 Cal Row — simultáneo","30 Alt DB Snatch — sincro 4","30 Burpees Facing Box Jump Over — sincro AB","30 Burpees Facing Box Jump Over — sincro CD","20 Alt DB Snatch — sincro 4","20 Pull-Ups — sincro AB","20 Pull-Ups — sincro CD","10 Alt DB Snatch — sincro 4","10 Step-Overs 2DB — sincro AB","10 Step-Overs 2DB — sincro CD"], tags:["db snatch","snatch","assault bike","row","burpees","pull up","step over","equipos","for time","wod","assault","ass","air bike","box jump over","bjo"], fmt:"FOR TIME" },
 
 // ─── IMAGEN 1 ─────────────────────────────────────────────────────────────────
 { id:461, cat:"WARMUP", label:"Warm Up — Endurance (Tabata)", ejercicios:["TABATA:","Down Ups con Disco","Mountain Climbers","Jumping Jacks","Side to Side"], tags:["warmup","endurance","tabata","down ups","mountain climbers"], fmt:"TABATA" },
@@ -962,7 +962,7 @@ const WORKOUTS = [
 // ─── IMAGEN 2 ─────────────────────────────────────────────────────────────────
 { id:463, cat:"WARMUP", label:"Warm Up — Front Squat", ejercicios:["2 RONDAS:","5 Inchworm to Push-Ups","10 Plank Toe Taps","10+10 WGS","3 RONDAS:","5 Strict T2B","10 Glute Bridge pausa y abro","10 OSEAs","10\" Lat Plank"], tags:["warmup","front squat","t2bar","glute bridge","inchworm"], fmt:"WARM UP" },
 { id:464, cat:"STRENGTH", label:"EMOM 12' cada 3:00 — Front Squat Tempo", ejercicios:["EMOM 12' cada 3:00:","4 Front Squat desde 50%","Tempo: 3\" bajando y subiendo, 0\" arriba ni abajo"], tags:["front squat","squat","emom","tempo","strength"], fmt:"EMOM", tiempo:"12 min" },
-{ id:465, cat:"WOD", label:"For Time (TC: 12') — Back/Front Squat + Toes to Bar + Lunges", ejercicios:["FOR TIME (TC: 12'):","15 Back Squat 50/35","15 Toes to Bar","30 Back Rack Reverse Lunges 50/35","15 Toes to Bar","15 Front Squat 50/35","15 Toes to Bar","20 Front Rack Rev. Lunges 50/35","15 Toes to Bar"], tags:["back squat","front squat","toes to bar","t2bar","lunge","for time","wod","ttb"], fmt:"FOR TIME" },
+{ id:465, cat:"WOD", label:"For Time (Time Cap: 12') — Back/Front Squat + Toes to Bar + Lunges", ejercicios:["FOR TIME (Time Cap: 12'):","15 Back Squat 50/35","15 Toes to Bar","30 Back Rack Reverse Lunges 50/35","15 Toes to Bar","15 Front Squat 50/35","15 Toes to Bar","20 Front Rack Rev. Lunges 50/35","15 Toes to Bar"], tags:["back squat","front squat","toes to bar","t2bar","lunge","for time","wod","ttb"], fmt:"FOR TIME" },
 
 // ─── IMAGEN 3 ─────────────────────────────────────────────────────────────────
 { id:466, cat:"WARMUP", label:"Warm Up — Ring Muscle Up / Gymnastics", ejercicios:["3 RONDAS:","20 Sit-Ups","10 Wipers","5 Remada + entrada","5 Push-Up to Forearms","10 HS Shoulder Taps","10\" Ring L-Sit","10 Ring L-Ups"], tags:["warmup","ring mu","gymnastics","sit up","hs","l-sit","rings","ring muscle up","rmu"], fmt:"WARM UP" },
@@ -980,12 +980,12 @@ const WORKOUTS = [
 { id:474, cat:"WOD", label:"5 RFT — Squat Snatch + Burpees Over Bar (1-3-5-7-9)", ejercicios:["5 RFT:","1-3-5-7-9 Squat Snatch 50/35","1-3-5-7-9 Burpees Over Bar"], tags:["snatch","squat snatch","burpees","rft","wod"], fmt:"FOR TIME" },
 
 // ─── IMAGEN 6 ─────────────────────────────────────────────────────────────────
-{ id:475, cat:"WARMUP", label:"Warm Up — WOD Equipos / Hang Clean", ejercicios:["3 RONDAS:","20 Sit-Ups","10 Wipers","6+6 Armbar","3 RONDAS:","3+3 Heavy HCGJ 1DB","4+4 Overhead Rev. Lunges 1DB","8/5 Cal","5 High Box Jump"], tags:["warmup","clean","jerk","armbar","lunge","box jump","equipos"], fmt:"WARM UP" },
-{ id:476, cat:"TEAMWOD", label:"For Time Equipos 2 — BJO + One-Arm HCGJ + Step-Overs + Shoulder to Overhead", ejercicios:["FOR TIME — EQUIPOS 2:","21-15-9 Box Jump Overs","21-15-9 One-Arm HCGJ 1DB 22.5/15 — sincro AB (A realiza 21+21+21, después B)","21-15-9 One-Arm HCGJ 1DB — sincro CD","Rest 2'00\"","30-20-10 FOR TIME — todo a repartir:","Step-Overs 2DB 60/50 cm","Shoulder to Overhead 2DB"], tags:["box jump","hang clean","jerk","step over","stoh","equipos","for time","wod","shoulder to overhead","s2oh"], fmt:"FOR TIME" },
+{ id:475, cat:"WARMUP", label:"Warm Up — WOD Equipos / Hang Clean", ejercicios:["3 RONDAS:","20 Sit-Ups","10 Wipers","6+6 Armbar","3 RONDAS:","3+3 Heavy HCJ 1DB","4+4 Overhead Rev. Lunges 1DB","8/5 Cal","5 High Box Jump"], tags:["warmup","clean","jerk","armbar","lunge","box jump","equipos","hang clean & jerk","hcj"], fmt:"WARM UP" },
+{ id:476, cat:"TEAMWOD", label:"For Time Equipos 2 — Box Jump Over + One-Arm HCJ + Step-Overs + Shoulder to Overhead", ejercicios:["FOR TIME — EQUIPOS 2:","21-15-9 Box Jump Overs","21-15-9 One-Arm HCJ 1DB 22.5/15 — sincro AB (A realiza 21+21+21, después B)","21-15-9 One-Arm HCJ 1DB — sincro CD","Rest 2'00\"","30-20-10 FOR TIME — todo a repartir:","Step-Overs 2DB 60/50 cm","Shoulder to Overhead 2DB"], tags:["box jump","hang clean","jerk","step over","stoh","equipos","for time","wod","shoulder to overhead","s2oh","box jump over","bjo","hang clean & jerk","hcj"], fmt:"FOR TIME" },
 
 // ─── IMAGEN 7 ─────────────────────────────────────────────────────────────────
 { id:477, cat:"WARMUP", label:"Warm Up — WOD Equipos / Gymnastics", ejercicios:["3 RONDAS:","10 Deadbug","20\" Hollow Hold","10 Elbow to Tall Plank","3 RONDAS:","10 Cossack Squat","20\"+20\" Copenhagen Plank","1-2-3 Wall Walks"], tags:["warmup","deadbug","hollow","cossack squat","wall walk","equipos"], fmt:"WARM UP" },
-{ id:478, cat:"TEAMWOD", label:"3 RFT Equipos 3P — Burpees + Cal Ass/Bike + Wall Walk + Handstand Push Up", ejercicios:["3 RFT — EQUIPOS 3P:","15-12-9 Burpees Facing Line — sincro 3","21-15-9 Cal Ass — A-B-C","9 Wall Walk — a repartir","21-15-9 Cal Bike — A-B-C (*Chicas: 18-12-6)","Finisher: Acumular de 10 a 30 CTW Handstand Push Up"], tags:["burpees","assault bike","bike","wall walk","hspu","equipos","rft","wod","handstand push up","assault","ass","air bike"], fmt:"FOR TIME" },
+{ id:478, cat:"TEAMWOD", label:"3 RFT Equipos 3P — Burpees + Cal Ass/Bike + Wall Walk + Handstand Push Up", ejercicios:["3 RFT — EQUIPOS 3P:","15-12-9 Burpees Facing Line — sincro 3","21-15-9 Cal Ass — A-B-C","9 Wall Walk — a repartir","21-15-9 Cal Bike — A-B-C (*Chicas: 18-12-6)","Finisher: Acumular de 10 a 30 Wall Climb + Handstand Push Up"], tags:["burpees","assault bike","bike","wall walk","hspu","equipos","rft","wod","handstand push up","assault","ass","air bike"], fmt:"FOR TIME" },
 
 // ─── IMAGEN 8 ─────────────────────────────────────────────────────────────────
 { id:479, cat:"ENDURANCE", label:"EMOM 45' — Max Cal Row/Ski/Assault Bike + Burpees + Hang Clean & Jerk", ejercicios:["EMOM 45' cada 2:00 ON / 1:00 OFF:","Max Cal Row","Max Cal Ski","Max Cal Assault Bike","Max Burpees to Plate","Max Alt. Hang Clean & Jerk 1DB"], tags:["endurance","row","ski","assault bike","burpees","hang clean","jerk","emom","assault","ass","air bike"], fmt:"EMOM", tiempo:"45 min" },
@@ -1000,10 +1000,10 @@ const WORKOUTS = [
 
 // ─── IMAGEN 11 ────────────────────────────────────────────────────────────────
 { id:484, cat:"WARMUP", label:"Warm Up — Endurance (Run + Burpees)", ejercicios:["3 RONDAS:","500-300-200m Run","10 Burpees","10 Push-Ups"], tags:["warmup","endurance","run","burpees","push up"], fmt:"WARM UP" },
-{ id:485, cat:"TEAMWOD", label:"For Time Equipos 2 — Row + Ski + Bike I Go You Go", ejercicios:["FOR TIME — EQUIPOS 2 (TC: 40'):","20A-20B-30A-30B-40A-40B Cal Row — I go, you go. Después 2'00\" Rest","Idem Ski","Idem Bike (Chicas: 16-24-32 Cal)"], tags:["endurance","row","ski","bike","equipos","for time"], fmt:"I GO YOU GO" },
+{ id:485, cat:"TEAMWOD", label:"For Time Equipos 2 — Row + Ski + Bike I Go You Go", ejercicios:["FOR TIME — EQUIPOS 2 (Time Cap: 40'):","20A-20B-30A-30B-40A-40B Cal Row — I go, you go. Después 2'00\" Rest","Idem Ski","Idem Bike (Chicas: 16-24-32 Cal)"], tags:["endurance","row","ski","bike","equipos","for time"], fmt:"I GO YOU GO" },
 
 // ─── IMAGEN 12 ────────────────────────────────────────────────────────────────
-{ id:486, cat:"WARMUP", label:"Warm Up — Squat Clean", ejercicios:["3 RONDAS:","10 Glute Bridge","10 Cossack Squat","10 Uves Alt","3 RONDAS:","5 Thrusters","5 Sumo GM","5 Kangi Squat","30\" Wallsit"], tags:["warmup","squat clean","clean","glute bridge","cossack squat","thruster"], fmt:"WARM UP" },
+{ id:486, cat:"WARMUP", label:"Warm Up — Squat Clean", ejercicios:["3 RONDAS:","10 Glute Bridge","10 Cossack Squat","10 Uves Alt","3 RONDAS:","5 Thrusters","5 Sumo Good Morning","5 Kangi Squat","30\" Wallsit"], tags:["warmup","squat clean","clean","glute bridge","cossack squat","thruster","good morning","gm"], fmt:"WARM UP" },
 { id:487, cat:"STRENGTH", label:"EMOM 12' cada 2:00 — Squat Clean Máx Peso", ejercicios:["EMOM 12' cada 2:00:","1-2 Squat Clean — buscamos máx peso"], tags:["squat clean","clean","emom","strength","max peso"], fmt:"EMOM", tiempo:"12 min" },
 { id:488, cat:"WOD", label:"5 RFT — Thruster + Wall Walks (1-3-5-7-9)", ejercicios:["5 RFT:","1-3-5-7-9 Thruster 60/40","1-3-5-7-9 Wall Walks"], tags:["thruster","wall walk","rft","wod"], fmt:"FOR TIME" },
 
@@ -1026,17 +1026,17 @@ const WORKOUTS = [
 { id:498, cat:"WOD", label:"Snatch & Rings", ejercicios:["5 RFT — I go You go:","12 Cal Assault Bike","6 Power Snatch","3 Ring Muscle Up"], tags:["snatch","power snatch","ring mu","ring muscle up","rft","wod","i go you go","rmu","assault bike","assault","ass","air bike"], fmt:"I GO YOU GO" },
 
 // ─── IMÁGENES WHATSAPP ────────────────────────────────────────────────────────
-{ id:499, cat:"WARMUP", label:"Warm Up — Clean & Jerk", ejercicios:["3 RONDAS (General):","30-20-10 V CF Style","20+20 OSEAs","5+5 Windmills","3 RONDAS (Específico):","10 SQ Rotations","6 Front Rack Rev. Lunges","3 Front Squat + 3 Split Jerk"], tags:["warmup","clean","jerk","front squat","split jerk","v cf style","osea","windmills"], fmt:"WARM UP" },
+{ id:499, cat:"WARMUP", label:"Warm Up — Clean & Jerk", ejercicios:["3 RONDAS (General):","30-20-10 V CF Style","20+20 OSEAs","5+5 Windmills","3 RONDAS (Específico):","10 Squat Rotations","6 Front Rack Rev. Lunges","3 Front Squat + 3 Split Jerk"], tags:["warmup","clean","jerk","front squat","split jerk","v cf style","osea","windmills"], fmt:"WARM UP" },
 { id:500, cat:"STRENGTH", label:"EMOM 15' cada 2:30 — Squat Clean + Front Squat + Jerk", ejercicios:["EMOM 15' cada 2:30:","3x: 1 Squat Clean + 3 Front Squat + 2 Jerk","3x: 1 Squat Clean + 2 Front Squat + 1 Jerk","Desde 60%"], tags:["squat clean","clean","front squat","jerk","emom","strength"], fmt:"EMOM", tiempo:"15 min" },
 { id:501, cat:"WOD", label:"3 RFT — Toes to Bar + Shoulder to Overhead", ejercicios:["3 RFT:","30-20-10 Toes to Bar","12-9-6 Shoulder to Overhead 70/50 kg"], tags:["t2bar","toes to bar","stoh","shoulder to oh","rft","wod","ttb","shoulder to overhead","s2oh"], fmt:"FOR TIME" },
 
-{ id:502, cat:"WARMUP", label:"Warm Up — Ring Muscle Up / Handstand Walk", ejercicios:["3 RONDAS (General):","100m Run","10 Hollow Rocks","10 Arch Rocks","3 RONDAS (Específico):","10 Ring L-Ups","5 Push-Ups to Forearms","10m Handstand Walk (HS Hold)"], tags:["warmup","ring mu","hs walk","hollow","arch rocks","run","ring l-ups","hsw","handstand walk","ring muscle up","rmu"], fmt:"WARM UP" },
+{ id:502, cat:"WARMUP", label:"Warm Up — Ring Muscle Up / Handstand Walk", ejercicios:["3 RONDAS (General):","100m Run","10 Hollow Rocks","10 Arch Rocks","3 RONDAS (Específico):","10 Ring L-Ups","5 Push-Ups to Forearms","10m Handstand Walk (Handstand Hold)"], tags:["warmup","ring mu","hs walk","hollow","arch rocks","run","ring l-ups","hsw","handstand walk","ring muscle up","rmu","handstand hold","hs hold"], fmt:"WARM UP" },
 { id:503, cat:"STRENGTH", label:"EMOM 12' — Max Ring Muscle Up + Max HS Shoulder Taps + Jump Over Bench", ejercicios:["EMOM 12':","Max Ring Muscle Up","Max Free HS Shoulder Taps","12 Jump Over Bench"], tags:["ring mu","hs walk","handstand","emom","strength","gymnastics","ring muscle up","rmu"], fmt:"EMOM", tiempo:"12 min" },
 { id:504, cat:"WOD", label:"AMRAP 15' — Bench Press 2DB + Cal Row + Wall Walks", ejercicios:["AMRAP 15':","20 Bench Press 2DB","15/12 Cal Row","5 Wall Walks"], tags:["bench press","row","wall walk","amrap","wod"], fmt:"AMRAP", tiempo:"15 min" },
 
 { id:505, cat:"WARMUP", label:"Warm Up — Cluster / Thruster", ejercicios:["3 RONDAS (General):","20 Hollow Rocks","4+4 Half Turkish Get-Up (Arm Bar)","20\"+20\" Copenhagen Plank","3 RONDAS (Específico):","10\" Bar L-Sit","8+8 OH Lunges 1DB","3 Squat Clean + 3 Thrusters"], tags:["warmup","cluster","thruster","squat clean","hollow","turkish get-up","copenhagen plank","l-sit"], fmt:"WARM UP" },
 { id:506, cat:"STRENGTH", label:"Cada 2'00\" (10') — Cluster desde 70%", ejercicios:["CADA 2'00\" (10'):","3-2-1-1-1 Cluster","Desde 70% Clean & Jerk"], tags:["cluster","clean","emom","strength","clean & jerk","clean and jerk","c&j"] },
-{ id:507, cat:"WOD", label:"6 RFT (TC: 15') — Burpees Over Bar + Thrusters", ejercicios:["6 RFT (TC: 15'):","15 Burpees Over Bar","10 Thrusters 43/30 kg","Rest 1'00\""], tags:["burpees","thruster","rft","wod"], fmt:"FOR TIME" },
+{ id:507, cat:"WOD", label:"6 RFT (Time Cap: 15') — Burpees Over Bar + Thrusters", ejercicios:["6 RFT (Time Cap: 15'):","15 Burpees Over Bar","10 Thrusters 43/30 kg","Rest 1'00\""], tags:["burpees","thruster","rft","wod"], fmt:"FOR TIME" },
   { id:508, cat:"METCON", label:"OPEN GAMES 11.1 - 2011", ejercicios:["AMRAP 10 min","30 Double-unders","15 Power snatches","Rx: (M) 25kg / (H) 34kg"], tags:["open games","11.1","2011","metcon"], fmt:"AMRAP", tiempo:"10 min" },
   { id:509, cat:"METCON", label:"OPEN GAMES 11.2 - 2011", ejercicios:["AMRAP 15 min","9 Deadlifts","12 Push-ups","15 Box jumps","Rx: (M) 45kg / (H) 70kg"], tags:["open games","11.2","2011","metcon"], fmt:"AMRAP", tiempo:"15 min" },
   { id:510, cat:"METCON", label:"OPEN GAMES 11.3 - 2011", ejercicios:["AMRAP 5 min","Squat clean and jerk","Rx: (M) 50kg / (H) 75kg"], tags:["open games","11.3","2011","metcon"], fmt:"AMRAP", tiempo:"5 min" },
@@ -1088,7 +1088,7 @@ const WORKOUTS = [
   { id:556, cat:"METCON", label:"OPEN GAMES 20.1 - 2020", ejercicios:["For Time (cap 15)","10 rondas 8 Ground to Overhead + 10 Bar burpees","Rx: (M) 29kg / (H) 43kg"], tags:["open games","20.1","2020","metcon","gtoh","g2oh","ground to overhead"], fmt:"FOR TIME" },
   { id:557, cat:"METCON", label:"OPEN GAMES 20.2 - 2020", ejercicios:["AMRAP 20 min","4 DB thrusters, 6 T2B, 24 Double Under","Rx: (M) 15kg / (H) 22.5kg"], tags:["open games","20.2","2020","metcon","double under","du"], fmt:"AMRAP", tiempo:"20 min" },
   { id:558, cat:"METCON", label:"OPEN GAMES 20.3 - 2020", ejercicios:["For Time (cap 9)","21-15-9 Deadlift + Handstand Push Up","21-15-9 Deadlift (pesado) + HS walk","Rx: (M) 70/93kg / (H) 102/143kg"], tags:["open games","20.3","2020","metcon","handstand push up","hspu","deadlift","dl"], fmt:"FOR TIME" },
-  { id:559, cat:"METCON", label:"OPEN GAMES 20.4 - 2020", ejercicios:["For Time (cap 20)","6 bloques BJ + Clean & Jerk","Rx: (M) 29-93kg / (H) 43-143kg"], tags:["open games","20.4","2020","metcon","clean & jerk","clean and jerk","c&j"], fmt:"FOR TIME" },
+  { id:559, cat:"METCON", label:"OPEN GAMES 20.4 - 2020", ejercicios:["For Time (cap 20)","6 bloques Box Jump + Clean & Jerk","Rx: (M) 29-93kg / (H) 43-143kg"], tags:["open games","20.4","2020","metcon","clean & jerk","clean and jerk","c&j","box jump","bj"], fmt:"FOR TIME" },
   { id:560, cat:"METCON", label:"OPEN GAMES 20.5 - 2020", ejercicios:["For Time (cap 20)","40 Ring Muscle Up, 80 Row, 120 Wall Ball","Rx: (M) 6kg / (H) 9kg"], tags:["open games","20.5","2020","metcon","wb","wall ball","ring muscle up","ring mu","rmu"], fmt:"FOR TIME" },
   { id:561, cat:"METCON", label:"OPEN GAMES 21.1 - 2021", ejercicios:["For Time (cap 15)","Wall walks, Double-unders"], tags:["open games","21.1","2021","metcon"], fmt:"FOR TIME" },
   { id:562, cat:"METCON", label:"OPEN GAMES 21.2 - 2021", ejercicios:["For Time","10-20-30-40-50 DB snatches","15 Burpee box-overs","Rx: (M) 15kg / (H) 22.5kg"], tags:["open games","21.2","2021","metcon"], fmt:"FOR TIME" },
