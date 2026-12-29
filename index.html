@@ -1795,11 +1795,7 @@ function WorkoutCard({ workout, keyword="", onLaunchTimer, timerFrom }) {
           if (workout.fmt && isH && i===0) return null;
           return <div key={i} style={{ fontSize:isH?10:13, color:isH?T.muted:T.text, fontWeight:isH?600:400, letterSpacing:isH?"0.08em":0, textTransform:isH?"uppercase":"none", padding:"4px 0", lineHeight:1.6, borderBottom:i<workout.ejercicios.length-1?`1px solid ${T.border}`:"none" }}>{isH?ej:<span>— {highlight(ej)}</span>}</div>;
         })}
-        {workout.tags?.length>0 && (
-          <div style={{ display:"flex", flexWrap:"wrap", gap:5, marginTop:12, paddingTop:12, borderTop:`1px solid ${T.border}` }}>
-            {workout.tags.map(t=><span key={t} style={{ fontSize:10, padding:"4px 10px", borderRadius:20, border:`1px solid ${T.border}`, color:T.muted }}>{t}</span>)}
-          </div>
-        )}
+        {/* Tags ocultos de la interfaz (siguen activos para la búsqueda) */}
         {onLaunchTimer && timerCfg && (
           <button onClick={()=>onLaunchTimer(workout, timerFrom)} style={{ width:"100%", marginTop:14, padding:"11px", borderRadius:12, border:`1px solid ${T.sandy}`, background:`${T.sandy}14`, color:T.sandy, fontSize:13, fontWeight:700, cursor:"pointer", fontFamily:T.font, display:"flex", alignItems:"center", justifyContent:"center", gap:7 }}>
             <span style={{ fontSize:15 }}>◷</span> Cronometrar este WOD
@@ -2038,7 +2034,7 @@ function WorkoutBlockDisplay({ workout }) {
         const isH=ej.endsWith(":");
         return <div key={i} style={{ fontSize:isH?10:13, color:isH?T.muted:T.text, fontWeight:isH?600:400, letterSpacing:isH?"0.08em":0, textTransform:isH?"uppercase":"none", padding:"4px 0", lineHeight:1.7, borderBottom:`1px solid ${T.border}` }}>{isH?ej:`— ${ej}`}</div>;
       })}
-      {workout.tags?.length>0 && <div style={{ display:"flex", flexWrap:"wrap", gap:5, marginTop:10, paddingTop:10, borderTop:`1px solid ${T.border}` }}>{workout.tags.map(t=><span key={t} style={{ fontSize:10, padding:"3px 10px", borderRadius:20, border:`1px solid ${T.border}`, color:T.muted }}>{t}</span>)}</div>}
+      {/* Tags ocultos de la interfaz (siguen activos para la búsqueda) */}
     </div>
   );
 }
@@ -2246,7 +2242,7 @@ function CreateTraining({ onBack, onLaunchTimer }) {
                           borderRadius:10,
                           marginBottom:8,
                           cursor:"pointer",
-                          background:isActive?T.sandy:"#F5EFEA",
+                          background:isActive?T.sandy:T.surface,
                           color:isActive?"white":T.text,
                           fontWeight:500,
                           fontSize:12,
@@ -2442,9 +2438,9 @@ function SearchTraining({ onBack, onLaunchTimer }) {
             }}
             onClick={() => setTypeModalOpen(false)}
           >
-            <div 
+            <div
               style={{
-                background:"white",
+                background:T.snow,
                 width:"100%",
                 borderRadius:"20px 20px 0 0",
                 padding:"20px",
@@ -2463,7 +2459,7 @@ function SearchTraining({ onBack, onLaunchTimer }) {
                   borderRadius:10,
                   marginBottom:8,
                   cursor:"pointer",
-                  background:activeCats.length===4?T.sandy:"#F5EFEA",
+                  background:activeCats.length===4?T.sandy:T.surface,
                   color:activeCats.length===4?"white":T.text,
                   fontWeight:500,
                   fontSize:13,
@@ -2488,7 +2484,7 @@ function SearchTraining({ onBack, onLaunchTimer }) {
                       borderRadius:10,
                       marginBottom:8,
                       cursor:"pointer",
-                      background:isActive?T.sandy:"#F5EFEA",
+                      background:isActive?T.sandy:T.surface,
                       color:isActive?"white":T.text,
                       fontWeight:500,
                       fontSize:13,
